@@ -1,4 +1,5 @@
 import { awards, getVisibleAwards, localize } from "@/data/awards"
+import { SPRINT_AWARDS } from "@/lib/sprint/proof"
 
 describe("awards data", () => {
   describe("getVisibleAwards", () => {
@@ -30,12 +31,29 @@ describe("awards data", () => {
     it("returns exactly 3 visible awards", () => {
       const sorted = getVisibleAwards()
       expect(sorted).toHaveLength(3)
+      expect(sorted.map((a) => a.id)).toEqual([
+        "eth-argentina-powerhouse-2025",
+        "nasa-spaceapps-2025",
+        "eth-global-filecoin-2025",
+      ])
     })
 
-    it("filters out awards with visible: false", () => {
-      const allVisible = awards.every((a) => a.visible)
-      expect(allVisible).toBe(true)
-      expect(getVisibleAwards()).toHaveLength(awards.length)
+    it("keeps Platanus and Vercel awards in data but hidden from the awards UI", () => {
+      const platanus = awards.find((a) => a.id === "platanus-hack-2026")
+      const lavirginia = awards.find((a) => a.id === "lavirginia-hackathon-2026")
+
+      expect(platanus).toBeDefined()
+      expect(lavirginia).toBeDefined()
+      expect(platanus!.visible).toBe(false)
+      expect(lavirginia!.visible).toBe(false)
+      expect(platanus!.projectId).toBe("consentinel")
+      expect(lavirginia!.projectId).toBe("lavirginia-qc")
+
+      const visibleIds = getVisibleAwards().map((a) => a.id)
+      expect(visibleIds).not.toContain("platanus-hack-2026")
+      expect(visibleIds).not.toContain("lavirginia-hackathon-2026")
+      expect(getVisibleAwards()).toHaveLength(3)
+      expect(awards.length).toBeGreaterThan(3)
     })
   })
 
@@ -78,11 +96,11 @@ describe("awards data", () => {
       }
     })
 
-    it("FarmHero award has press enabled with 15 real links", () => {
+    it("FarmHero award has press enabled with 16 real links", () => {
       const farmhero = awards.find((a) => a.id === "nasa-spaceapps-2025")
       expect(farmhero).toBeDefined()
       expect(farmhero!.press?.enabled).toBe(true)
-      expect(farmhero!.press?.links).toHaveLength(15)
+      expect(farmhero!.press?.links).toHaveLength(16)
     })
 
     it("every press link has an id, type, title, source, and url", () => {
@@ -117,12 +135,27 @@ describe("awards data", () => {
       }
     })
 
-    it("FarmHero press contains 11 articles and 4 videos", () => {
+    it("FarmHero press contains 11 articles and 5 videos", () => {
       const farmhero = awards.find((a) => a.id === "nasa-spaceapps-2025")
       const articles = farmhero!.press!.links.filter((l) => l.type === "article")
       const videos = farmhero!.press!.links.filter((l) => l.type === "video")
       expect(articles).toHaveLength(11)
-      expect(videos).toHaveLength(4)
+      expect(videos).toHaveLength(5)
+    })
+  })
+
+  describe("sprint reconocimientos", () => {
+    it("lists only the 3 highlighted awards", () => {
+      expect(SPRINT_AWARDS).toHaveLength(3)
+      expect(SPRINT_AWARDS.map((a) => a.event)).toEqual([
+        "ETH Argentina 2025",
+        "NASA Space Apps 2025",
+        "ETH Global 2025",
+      ])
+      const blob = JSON.stringify(SPRINT_AWARDS).toLowerCase()
+      expect(blob).not.toContain("platanus")
+      expect(blob).not.toContain("vercel")
+      expect(blob).not.toContain("la virginia")
     })
   })
 })
