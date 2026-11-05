@@ -5,18 +5,18 @@ import { ArrowRight, ExternalLink } from "lucide-react"
 import Link from "next/link"
 import { useTranslations, getTranslation, getResumeUrl } from "@/lib/i18n-context"
 import { ProfilePhoto } from "@/components/profile-photo"
-import { useScrollContext } from "@/lib/scroll-context"
-import { cn } from "@/lib/utils"
 import { SprintCalendlyButton } from "@/components/sprint/sprint-calendly-button"
 import { SprintClientsBand } from "@/components/sprint/sprint-clients-band"
 
 export function HeroSection() {
   const [translations, locale] = useTranslations()
-  const { registerHeroTitleRef, isFloatingTitleActive, fontsReady } = useScrollContext()
   const resumeUrl = getResumeUrl(locale)
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-[calc(4rem+env(safe-area-inset-top))] sm:px-6 lg:px-8">
+    <section
+      data-home-hero
+      className="relative flex min-h-[100svh] items-start justify-center overflow-x-hidden px-4 pt-[calc(var(--site-nav-offset)+2.5rem)] pb-16 sm:px-6 lg:px-8"
+    >
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.07]"
         style={{
@@ -39,11 +39,7 @@ export function HeroSection() {
               </p>
 
               <h1
-                ref={registerHeroTitleRef}
-                className={cn(
-                  "sprint-display whitespace-nowrap text-foreground transition-opacity duration-100",
-                  fontsReady && isFloatingTitleActive && "opacity-0"
-                )}
+                className="sprint-display whitespace-nowrap text-foreground"
                 style={{ fontSize: "clamp(2rem, 5vw, 3.75rem)" }}
               >
                 {getTranslation(translations, "hero.name")}
@@ -110,7 +106,7 @@ export function HeroSection() {
 
           <div className="flex justify-center lg:order-last lg:justify-end">
             <div className="relative w-full max-w-md lg:max-w-none">
-              <div className="relative aspect-square w-full max-h-[30vh] sm:max-h-[50vh] lg:max-h-none">
+              <div className="relative aspect-square w-full max-h-[30vh] sm:max-h-[50vh] lg:max-h-[min(32rem,calc(100svh-var(--site-nav-offset)-6rem))]">
                 <div
                   className="pointer-events-none absolute -inset-6 rounded-3xl blur-3xl"
                   style={{
@@ -129,7 +125,7 @@ export function HeroSection() {
               </div>
 
               <div className="mt-3 grid grid-cols-2 gap-2 lg:mt-0 lg:contents">
-                <div className="rounded-xl border border-border bg-card/95 p-2.5 shadow-lg backdrop-blur-md lg:absolute lg:-top-4 lg:-right-4 lg:p-3">
+                <div className="rounded-xl border border-border bg-card/95 p-2.5 shadow-lg backdrop-blur-md lg:absolute lg:top-4 lg:-right-4 lg:p-3">
                   <p className="sprint-index text-lg font-semibold tracking-tight text-[var(--sprint-accent)] sm:text-xl">
                     {getTranslation(translations, "hero.status.currently")}
                   </p>

@@ -6,6 +6,8 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+  --site-nav-height: 4rem;
+  --site-nav-offset: calc(var(--site-nav-height) + env(safe-area-inset-top, 0px));
   --sprint-display: var(--font-sprint-display), "Iowan Old Style", Palatino, serif;
   --sprint-measure: 40rem;
   --sprint-heading-measure: 44rem;

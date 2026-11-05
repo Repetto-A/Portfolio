@@ -7,14 +7,11 @@ import { Menu, X } from "lucide-react"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { useTranslations, getTranslation } from "@/lib/i18n-context"
-import { useScrollContext } from "@/lib/scroll-context"
-import { cn } from "@/lib/utils"
 import { SprintCalendlyButton } from "@/components/sprint/sprint-calendly-button"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [translations] = useTranslations()
-  const { registerNavTitleRef, scrollProgress, fontsReady, heroTitleRect } = useScrollContext()
 
   const navItems = [
     { href: "/#about", label: getTranslation(translations, "navigation.about") },
@@ -22,8 +19,6 @@ export function Navigation() {
     { href: "/sprint", label: getTranslation(translations, "navigation.sprint") },
     { href: "/#contact", label: getTranslation(translations, "navigation.contact") },
   ]
-
-  const hideBrandForDock = heroTitleRect != null && !(fontsReady && scrollProgress >= 1)
 
   return (
     <nav
@@ -34,12 +29,9 @@ export function Navigation() {
         <div className="flex h-16 items-center justify-between">
           <Link
             href="/"
-            className={cn(
-              "sprint-display text-lg text-foreground transition-[color,opacity] duration-100 hover:text-[var(--sprint-accent)]",
-              hideBrandForDock && "md:opacity-0"
-            )}
+            className="sprint-display text-lg text-foreground transition-colors duration-150 hover:text-[var(--sprint-accent)]"
           >
-            <span ref={registerNavTitleRef}>Alejandro Repetto</span>
+            Alejandro Repetto
           </Link>
 
           <div className="hidden items-center space-x-4 md:flex">

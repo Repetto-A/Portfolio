@@ -12,8 +12,6 @@ import {
 } from "@/lib/seo"
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { ScrollProvider } from "@/lib/scroll-context"
-import { FloatingTitle } from "@/components/floating-title"
 import { SkipLink } from "@/components/skip-link"
 
 const showVercelTelemetry = process.env.VERCEL === "1"
@@ -98,10 +96,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           disableTransitionOnChange
         >
           <I18nProvider>
-            <ScrollProvider>
-              <FloatingTitle />
-              {children}
-            </ScrollProvider>
+            {children}
             {showVercelTelemetry ? (
               <>
                 <Analytics />

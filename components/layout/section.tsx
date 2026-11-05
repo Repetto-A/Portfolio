@@ -31,7 +31,12 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("scroll-mt-20", variantClasses[variant], spacingClasses[spacing], className)}
+      className={cn(
+        "scroll-mt-[calc(var(--site-nav-offset)+0.75rem)]",
+        variantClasses[variant],
+        spacingClasses[spacing],
+        className
+      )}
     >
       {children}
     </section>
