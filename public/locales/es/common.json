@@ -105,6 +105,10 @@
       "AI / Social Impact": "IA / Impacto Social"
     },
     "eyebrow": "Trabajo",
+    "railLabel": "Carrusel de proyectos",
+    "railPrev": "Proyecto anterior",
+    "railNext": "Proyecto siguiente",
+    "railHint": "Deslizá para ver más. Nexa primero.",
     "status": {
       "in-progress": "En Progreso",
       "production": "Producción",
@@ -158,7 +162,10 @@
     "talkHint": "Treinta minutos, sin cargo. Vemos si aplica.",
     "info": {
       "title": "Hablemos",
-      "description": "Una charla diagnóstico de 30 minutos, sin cargo. Si preferís, escribime o mandame un WhatsApp."
+      "description": "Treinta minutos, sin cargo. Contame qué quieren ejecutar. Si calza, seguimos."
+    },
+    "quiet": {
+      "also": "También"
     },
     "methods": {
       "email": "Email",
@@ -174,7 +181,7 @@
       "discuss": "Abierto a Conversar"
     },
     "form": {
-      "title": "O escribime acá",
+      "title": "O un mensaje corto",
       "name": "Nombre",
       "email": "Email",
       "subject": "Asunto",
@@ -184,7 +191,7 @@
       "projectType": "Tipo de Proyecto",
       "projectTypePlaceholder": "Selecciona el tipo de proyecto",
       "message": "Mensaje",
-      "send": "Enviar Mensaje",
+      "send": "Enviar",
       "sending": "Enviando...",
       "namePlaceholder": "Tu nombre",
       "emailPlaceholder": "tu.email@ejemplo.com",

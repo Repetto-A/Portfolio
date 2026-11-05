@@ -163,6 +163,18 @@ body {
   background: var(--muted-foreground);
 }
 
+/* Horizontal project rail: native swipe, peek-next, no competing scrollbar. */
+.projects-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-anchor: none;
+}
+.projects-rail::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

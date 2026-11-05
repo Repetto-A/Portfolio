@@ -10,8 +10,23 @@ describe("projects data", () => {
     expect(ids).not.toContain("kraken-pos")
   })
 
-  it("places Agromaq first, at the same visual rank as the rest", () => {
-    expect(projects[0].id).toBe("agromaq")
+  it("keeps the full project set and orders it for C-level / AI execution", () => {
+    expect(projects).toHaveLength(10)
+    expect(projects.map((p) => p.id)).toEqual([
+      "nexa",
+      "consentinel",
+      "braintumorai-web",
+      "lavirginia-qc",
+      "somos-huella",
+      "farmhero",
+      "roxium-dao-ops",
+      "nasa-spaceapps",
+      "agromaq",
+      "zorrito-finance",
+    ])
+    expect(projects[0].id).toBe("nexa")
+    expect(projects[projects.length - 1].id).toBe("zorrito-finance")
+    expect(projects.map((p) => p.id).indexOf("agromaq")).toBeGreaterThan(5)
   })
 
   it("never re-adds Kraken POS in ids, titles, copy, images or routes", () => {
@@ -58,5 +73,26 @@ describe("projects data", () => {
       "/projects/agromaq-3.png",
     ])
     expect(agromaq.githubUrl).toBeNull()
+  })
+
+  it("marks ConSentinel and Virgia as production", () => {
+    expect(projects.find((p) => p.id === "consentinel")!.status).toBe("production")
+    expect(projects.find((p) => p.id === "lavirginia-qc")!.status).toBe("production")
+  })
+
+  it("wires real Roxium DAO Ops product screenshots", () => {
+    const roxium = projects.find((p) => p.id === "roxium-dao-ops")!
+    expect(roxium.images.length).toBeGreaterThanOrEqual(2)
+    expect(roxium.images[0]).toMatch(/^\/projects\/roxium-/)
+    expect(roxium.githubUrl).toBe("https://github.com/Repetto-A/Roxium-Dao-Ops-Front")
+  })
+
+  it("keeps Nexa public figures at +50 communities and +3M people", () => {
+    const nexa = projects.find((p) => p.id === "nexa")!
+    const blob = JSON.stringify(nexa.locales)
+    expect(blob).toContain("+50")
+    expect(blob).toContain("+3M")
+    expect(blob).not.toContain("+54")
+    expect(blob).not.toContain("+500")
   })
 })

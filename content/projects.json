@@ -1,54 +1,6 @@
 {
   "projects": [
     {
-      "id": "agromaq",
-      "locales": {
-        "en": {
-          "title": "Agromaq",
-          "short": "Quotation and management system for a family agricultural machinery factory with around 40 years in the trade. Quotes, CRM, suppliers, purchasing, stock, and ARCA invoicing in homologation.",
-          "description": "I built the quotation flow and the management system for a family agricultural machinery factory with around 40 years in the trade. From the panel you can issue quotes and order notes from the catalog, with optional extras, discounts, payment terms, FX, and a client record by tax ID with an AFIP lookup. The management side covers CRM, suppliers, purchasing, stock, and electronic invoicing through ARCA, currently in homologation.",
-          "features": [
-            "Quotes and order notes from the machinery catalog, with optionals and discounts",
-            "Client record by tax ID with AFIP lookup",
-            "FX (BNA or manual) and payment terms",
-            "Price list import from PDF",
-            "CRM, suppliers, purchasing, and stock",
-            "ARCA electronic invoicing in homologation",
-            "Admin panel with a timed session"
-          ]
-        },
-        "es": {
-          "title": "Agromaq",
-          "short": "Cotizador y sistema de gestión para una fábrica familiar de maquinaria agrícola con cerca de 40 años. Cotizaciones, CRM, proveedores, compras, stock y facturación ARCA en homologación.",
-          "description": "Construí el cotizador y el sistema de gestión de una fábrica familiar de maquinaria agrícola con cerca de 40 años. Desde el panel se arman cotizaciones y notas de pedido con catálogo, opcionales, descuentos, condiciones de pago, tipo de cambio y cliente por CUIT con consulta a AFIP. El sistema cubre también CRM, proveedores, compras, stock y facturación electrónica ARCA, en homologación.",
-          "features": [
-            "Cotizaciones y notas de pedido con catálogo, opcionales y descuentos",
-            "Cliente por CUIT con consulta a AFIP",
-            "Tipo de cambio (BNA o manual) y condiciones de pago",
-            "Importación de lista de precios desde PDF",
-            "CRM, proveedores, compras y stock",
-            "Facturación electrónica ARCA en homologación",
-            "Panel de administración con sesión temporizada"
-          ]
-        }
-      },
-      "status": "production",
-      "techStack": [
-        "React",
-        "TypeScript",
-        "Vite",
-        "Tailwind CSS",
-        "FastAPI",
-        "SQLAlchemy",
-        "PostgreSQL",
-        "ReportLab"
-      ],
-      "githubUrl": null,
-      "demoUrl": "https://cotizador.nexa.builders",
-      "images": ["/projects/agromaq-1.png", "/projects/agromaq-2.png", "/projects/agromaq-3.png"],
-      "category": "Management System"
-    },
-    {
       "id": "nexa",
       "locales": {
         "en": {
@@ -101,6 +53,157 @@
         "/projects/nexa-4.png"
       ],
       "category": "Web Application"
+    },
+    {
+      "id": "consentinel",
+      "locales": {
+        "en": {
+          "title": "ConSentinel",
+          "short": "Permission kernel that sits between autonomous AI agents and user funds, using behavior graphs, contextual risk scoring and biometric step-up verification to allow, audit, challenge or deny each action.",
+          "description": "ConSentinel is a security middleware for the age of autonomous financial agents. As AI agents start executing real-world actions — payments, transfers, wallet operations — the classic binary permission model breaks down: allow everything or block everything is too blunt.\n\nI built the permission kernel, the MCP server for external agent validation, and the risk engine. The kernel evaluates each agent action against a per-user behavior graph, vector memory of past precedents, and deterministic intent drift detection before the action reaches the wallet. Decisions are granular: allow, allow with audit, require biometric step-up, or deny. Step-up verification uses WebAuthn passkeys just-in-time, with WhatsApp deep links as a fallback channel.\n\nBuilt in ~36 hours during Platanus Hack 2026 (Argentina). Recognized as a judge's favorite for its approach to agentic financial safety.",
+          "features": [
+            "Permission kernel with four granular outcomes: allow, allow_with_audit, step_up, deny",
+            "Per-user behavior graph tracking counterparties, amounts, routes and frequency patterns",
+            "Deterministic intent drift detection comparing user's original request against agent's pending action",
+            "MCP server exposing permission tools for external agents to validate actions before execution",
+            "Just-in-time biometric step-up via WebAuthn passkeys with WhatsApp deep link fallback",
+            "Vector memory for fuzzy precedent matching across prior permission events",
+            "Explainable risk decisions with graph and vector evidence surfaced to the user"
+          ]
+        },
+        "es": {
+          "title": "ConSentinel",
+          "short": "Kernel de permisos que se interpone entre agentes de IA autónomos y los fondos del usuario, usando grafos de comportamiento, scoring de riesgo contextual y validación biométrica para permitir, auditar, desafiar o denegar cada acción.",
+          "description": "ConSentinel es un middleware de seguridad para la era de los agentes financieros autónomos. A medida que los agentes de IA empiezan a ejecutar acciones reales — pagos, transferencias, operaciones de wallet — el modelo clásico de permisos binarios queda corto: permitir todo o bloquear todo es demasiado tosco.\n\nConstruí el kernel de permisos, el servidor MCP para validación de agentes externos y el motor de riesgo. El kernel evalúa cada acción del agente contra un grafo de comportamiento por usuario, memoria vectorial de precedentes y detección determinista de drift de intención antes de que la acción llegue a la wallet. Las decisiones son granulares: permitir, permitir con auditoría, requerir validación biométrica o denegar. La verificación step-up usa passkeys WebAuthn just-in-time, con deep links de WhatsApp como canal de fallback.\n\nConstruido en ~36 horas durante Platanus Hack 2026 (Argentina). Reconocido como favorito del jurado por su enfoque de seguridad financiera agéntica.",
+          "features": [
+            "Kernel de permisos con cuatro resultados granulares: permitir, permitir con auditoría, step-up, denegar",
+            "Grafo de comportamiento por usuario que trackea contrapartes, montos, rutas y patrones de frecuencia",
+            "Detección determinista de drift de intención comparando el pedido original del usuario contra la acción pendiente del agente",
+            "Servidor MCP que expone tools de permisos para que agentes externos validen acciones antes de ejecutarlas",
+            "Validación biométrica just-in-time vía passkeys WebAuthn con fallback por deep link de WhatsApp",
+            "Memoria vectorial para matching difuso de precedentes en eventos de permisos previos",
+            "Decisiones de riesgo explicables con evidencia de grafo y vectores expuesta al usuario"
+          ]
+        }
+      },
+      "status": "production",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "MCP",
+        "Zod",
+        "viem",
+        "WebAuthn",
+        "ElevenLabs",
+        "Kapso",
+        "Vercel"
+      ],
+      "githubUrl": "https://github.com/Repetto-A/Consentinel",
+      "demoUrl": "https://consentinel.vercel.app",
+      "images": ["/projects/consentinel-1.png"],
+      "category": "AI / Security Infrastructure"
+    },
+    {
+      "id": "braintumorai-web",
+      "locales": {
+        "en": {
+          "title": "Brain Tumor Classifier",
+          "short": "Deep learning brain tumor classifier running in your browser for full privacy. ~95% accuracy.",
+          "description": "AI-powered brain tumor classification running entirely in your browser with no server required, ensuring complete privacy. Transform PyTorch deep learning models into real-time web applications with ONNX Runtime Web. Features 95.4% test accuracy on 4 tumor classes (Glioma, Meningioma, Pituitary, No Tumor) with blazing fast 200-400ms predictions after warmup.",
+          "features": [
+            "100% client-side inference - images never leave your device",
+            "95.4% test accuracy on 7,000+ brain MRI images",
+            "WebGL-accelerated computation with 200-400ms predictions",
+            "4 tumor classes: Glioma, Meningioma, Pituitary, No Tumor",
+            "Offline-capable after first model load",
+            "Responsive design - works on any modern browser"
+          ]
+        },
+        "es": {
+          "title": "Clasificador de Tumores Cerebrales",
+          "short": "Clasificador de tumores cerebrales con deep learning ejecutándose en tu navegador para lograr privacidad total. ~95% de precisión.",
+          "description": "Clasificación de tumores cerebrales potenciada por IA que se ejecuta completamente en tu navegador sin necesidad de servidor, garantizando privacidad total. Transforma modelos de deep learning de PyTorch en aplicaciones web en tiempo real con ONNX Runtime Web. Presenta 95.4% de precisión en 4 clases de tumores (Glioma, Meningioma, Pituitaria, Sin Tumor) con predicciones ultra rápidas de 200-400ms después del calentamiento.",
+          "features": [
+            "Inferencia 100% del lado del cliente - las imágenes nunca salen de tu dispositivo",
+            "95.4% de precisión en más de 7,000 imágenes de resonancia magnética cerebral",
+            "Cómputo acelerado por WebGL con predicciones de 200-400ms",
+            "4 clases de tumores: Glioma, Meningioma, Pituitaria, Sin Tumor",
+            "Funciona sin conexión después de la primera carga del modelo",
+            "Diseño responsivo - funciona en cualquier navegador moderno"
+          ]
+        }
+      },
+      "status": "production",
+      "techStack": [
+        "Python",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "PyTorch",
+        "Matplotlib",
+        "Pillow",
+        "NumPy",
+        "Scikit-learn"
+      ],
+      "githubUrl": "https://github.com/Repetto-A/BrainTumorAI-Web",
+      "demoUrl": "https://brain-tumor-ai-web.vercel.app",
+      "images": [
+        "/projects/braintumorai-1.jpg",
+        "/projects/braintumorai-2.jpg",
+        "/projects/braintumorai-3.jpg"
+      ],
+      "category": "AI/ML Research"
+    },
+    {
+      "id": "lavirginia-qc",
+      "locales": {
+        "en": {
+          "title": "Capsule Quality Control",
+          "short": "Computer vision system for industrial quality control, built with a custom PyTorch CNN and a Node.js validation backend to detect damaged or disordered coffee capsule packages on a real production line.",
+          "description": "La Virginia, one of Argentina's leading coffee brands, challenged us to automate quality control on their capsule production line. Human inspectors can't keep up with the speed of the line, and defective packages — broken capsules, spilled coffee, disordered layouts — were slipping through.\n\nI designed and trained a convolutional neural network in PyTorch using a custom dataset of capsule and package photos I captured myself. The model classifies packages as OK or defective. I also built the FastAPI inference service and the main Node.js + Express backend that orchestrates a two-stage validation: the local CNN runs first, then an AI Gateway multimodal model evaluates three axes (capsule damage, capsule disorder, packaging damage) as a fallback. The rule is conservative: if any axis fails, the package is rejected.\n\nBuilt in 6 hours. Awarded 2nd place and selected for Nvidia for Startups based on the quality of the solution and execution speed.",
+          "features": [
+            "Custom CNN trained in PyTorch on a self-built dataset of capsule and package photos",
+            "Two-stage validation pipeline: local CNN inference + AI Gateway multimodal fallback",
+            "Three-axis evaluation: capsule damage, capsule disorder, packaging integrity",
+            "Conservative decision rule: any single axis failure triggers rejection",
+            "FastAPI service serving the PyTorch model with graceful degradation if weights are missing",
+            "Node.js + Express backend with Prisma + PostgreSQL, Docker Compose orchestration",
+            "Image capture and upload flow with support for camera and manual photo input"
+          ]
+        },
+        "es": {
+          "title": "Control de Calidad de Cápsulas",
+          "short": "Sistema de visión artificial para control de calidad industrial, construido con una CNN propia en PyTorch y un backend de validación en Node.js para detectar cápsulas y empaques dañados o desordenados en una línea de producción real.",
+          "description": "La Virginia, una de las marcas de café líderes en Argentina, nos desafió a automatizar el control de calidad en su línea de producción de cápsulas. Los inspectores humanos no pueden seguir el ritmo de la línea, y los paquetes defectuosos — cápsulas rotas, café derramado, desorden — se escapaban.\n\nDiseñé y entrené una red convolucional en PyTorch usando un dataset propio de fotos de cápsulas y empaques que saqué yo mismo. El modelo clasifica paquetes como OK o defectuoso. También construí el servicio de inferencia en FastAPI y el backend principal en Node.js + Express que orquesta una validación en dos etapas: la CNN local corre primero, luego un modelo multimodal vía AI Gateway evalúa tres ejes (daño de cápsula, desorden de cápsulas, rotura de empaquetado) como fallback. La regla es conservadora: si falla un eje, se rechaza.\n\nConstruido en 6 horas. Premio al 2do lugar y seleccionados para Nvidia for Startups por la calidad de la solución y la velocidad de ejecución.",
+          "features": [
+            "CNN propia entrenada en PyTorch sobre un dataset construido con fotos de cápsulas y empaques",
+            "Pipeline de validación en dos etapas: inferencia CNN local + fallback multimodal vía AI Gateway",
+            "Evaluación en tres ejes: daño de cápsula, desorden de cápsulas, integridad del empaquetado",
+            "Regla de decisión conservadora: cualquier eje que falle dispara rechazo",
+            "Servicio FastAPI sirviendo el modelo PyTorch con degradación graceful si faltan los pesos",
+            "Backend Node.js + Express con Prisma + PostgreSQL, orquestación con Docker Compose",
+            "Flujo de captura y subida de imagen con soporte para cámara y foto manual"
+          ]
+        }
+      },
+      "status": "production",
+      "techStack": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Node.js",
+        "Express",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Docker",
+        "Next.js"
+      ],
+      "githubUrl": "https://github.com/Repetto-A/VirgIA",
+      "demoUrl": null,
+      "images": ["/projects/virgia-1.png", "/projects/virgia-2.png"],
+      "category": "AI / Industrial Vision"
     },
     {
       "id": "somos-huella",
@@ -194,6 +297,49 @@
       "category": "Game / AgTech"
     },
     {
+      "id": "roxium-dao-ops",
+      "locales": {
+        "en": {
+          "title": "Roxium DAO Ops",
+          "short": "DAO management system that brings transparency and visibility over the status of proposals and tasks. 1st place PowerHouse Ecosystem prize at ETH Argentina.",
+          "description": "DAO operations platform built for ETH Argentina. Roxium brings transparency and visibility to DAOs by tracking proposals and tasks with full status history, dashboards and analytics, and AI-powered daily digests that summarize key factors and overall progress contributors need to pay attention to.",
+          "features": [
+            "Proposal and task tracking with full status history",
+            "Dashboards and analytics for DAO activity",
+            "AI-powered daily digest with key factor summaries",
+            "Overall progress overview for contributors",
+            "Bottleneck identification through status trends"
+          ]
+        },
+        "es": {
+          "title": "Roxium DAO Ops",
+          "short": "Sistema de gestión de DAOs que brinda transparencia y visibilidad sobre el estado de proposals y tasks. 1er premio del ecosistema PowerHouse en ETH Argentina.",
+          "description": "Plataforma de operaciones para DAOs construida para ETH Argentina. Roxium brinda transparencia y visibilidad al trackear proposals y tasks con historial de estados completo, dashboards, analytics y resúmenes diarios potenciados con IA que sintetizan los factores clave y el estado general al que los contribuidores deben prestarle atención.",
+          "features": [
+            "Tracking de proposals y tasks con historial de estados completo",
+            "Dashboards y analytics de actividad del DAO",
+            "Resumen diario potenciado con IA con factores clave",
+            "Vista general del progreso para contribuidores",
+            "Identificación de cuellos de botella a través de tendencias de estado"
+          ]
+        }
+      },
+      "status": "production",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "PowerHouse",
+        "Vetra",
+        "LangChain",
+        "GraphQL",
+        "Tailwind CSS"
+      ],
+      "githubUrl": "https://github.com/Repetto-A/Roxium-Dao-Ops-Front",
+      "category": "Blockchain/AI",
+      "images": ["/projects/roxium-1.jpg", "/projects/roxium-2.jpg", "/projects/roxium-3.jpg"]
+    },
+    {
       "id": "nasa-spaceapps",
       "locales": {
         "en": {
@@ -237,103 +383,52 @@
       "category": "AI/ML Research"
     },
     {
-      "id": "consentinel",
+      "id": "agromaq",
       "locales": {
         "en": {
-          "title": "ConSentinel",
-          "short": "Permission kernel that sits between autonomous AI agents and user funds, using behavior graphs, contextual risk scoring and biometric step-up verification to allow, audit, challenge or deny each action.",
-          "description": "ConSentinel is a security middleware for the age of autonomous financial agents. As AI agents start executing real-world actions — payments, transfers, wallet operations — the classic binary permission model breaks down: allow everything or block everything is too blunt.\n\nI built the permission kernel, the MCP server for external agent validation, and the risk engine. The kernel evaluates each agent action against a per-user behavior graph, vector memory of past precedents, and deterministic intent drift detection before the action reaches the wallet. Decisions are granular: allow, allow with audit, require biometric step-up, or deny. Step-up verification uses WebAuthn passkeys just-in-time, with WhatsApp deep links as a fallback channel.\n\nBuilt in ~36 hours during Platanus Hack 2026 (Argentina). Recognized as a judge's favorite for its approach to agentic financial safety.",
+          "title": "Agromaq",
+          "short": "Quotation and management system for a family agricultural machinery factory with around 40 years in the trade. Quotes, CRM, suppliers, purchasing, stock, and ARCA invoicing in homologation.",
+          "description": "I built the quotation flow and the management system for a family agricultural machinery factory with around 40 years in the trade. From the panel you can issue quotes and order notes from the catalog, with optional extras, discounts, payment terms, FX, and a client record by tax ID with an AFIP lookup. The management side covers CRM, suppliers, purchasing, stock, and electronic invoicing through ARCA, currently in homologation.",
           "features": [
-            "Permission kernel with four granular outcomes: allow, allow_with_audit, step_up, deny",
-            "Per-user behavior graph tracking counterparties, amounts, routes and frequency patterns",
-            "Deterministic intent drift detection comparing user's original request against agent's pending action",
-            "MCP server exposing permission tools for external agents to validate actions before execution",
-            "Just-in-time biometric step-up via WebAuthn passkeys with WhatsApp deep link fallback",
-            "Vector memory for fuzzy precedent matching across prior permission events",
-            "Explainable risk decisions with graph and vector evidence surfaced to the user"
+            "Quotes and order notes from the machinery catalog, with optionals and discounts",
+            "Client record by tax ID with AFIP lookup",
+            "FX (BNA or manual) and payment terms",
+            "Price list import from PDF",
+            "CRM, suppliers, purchasing, and stock",
+            "ARCA electronic invoicing in homologation",
+            "Admin panel with a timed session"
           ]
         },
         "es": {
-          "title": "ConSentinel",
-          "short": "Kernel de permisos que se interpone entre agentes de IA autónomos y los fondos del usuario, usando grafos de comportamiento, scoring de riesgo contextual y validación biométrica para permitir, auditar, desafiar o denegar cada acción.",
-          "description": "ConSentinel es un middleware de seguridad para la era de los agentes financieros autónomos. A medida que los agentes de IA empiezan a ejecutar acciones reales — pagos, transferencias, operaciones de wallet — el modelo clásico de permisos binarios queda corto: permitir todo o bloquear todo es demasiado tosco.\n\nConstruí el kernel de permisos, el servidor MCP para validación de agentes externos y el motor de riesgo. El kernel evalúa cada acción del agente contra un grafo de comportamiento por usuario, memoria vectorial de precedentes y detección determinista de drift de intención antes de que la acción llegue a la wallet. Las decisiones son granulares: permitir, permitir con auditoría, requerir validación biométrica o denegar. La verificación step-up usa passkeys WebAuthn just-in-time, con deep links de WhatsApp como canal de fallback.\n\nConstruido en ~36 horas durante Platanus Hack 2026 (Argentina). Reconocido como favorito del jurado por su enfoque de seguridad financiera agéntica.",
+          "title": "Agromaq",
+          "short": "Cotizador y sistema de gestión para una fábrica familiar de maquinaria agrícola con cerca de 40 años. Cotizaciones, CRM, proveedores, compras, stock y facturación ARCA en homologación.",
+          "description": "Construí el cotizador y el sistema de gestión de una fábrica familiar de maquinaria agrícola con cerca de 40 años. Desde el panel se arman cotizaciones y notas de pedido con catálogo, opcionales, descuentos, condiciones de pago, tipo de cambio y cliente por CUIT con consulta a AFIP. El sistema cubre también CRM, proveedores, compras, stock y facturación electrónica ARCA, en homologación.",
           "features": [
-            "Kernel de permisos con cuatro resultados granulares: permitir, permitir con auditoría, step-up, denegar",
-            "Grafo de comportamiento por usuario que trackea contrapartes, montos, rutas y patrones de frecuencia",
-            "Detección determinista de drift de intención comparando el pedido original del usuario contra la acción pendiente del agente",
-            "Servidor MCP que expone tools de permisos para que agentes externos validen acciones antes de ejecutarlas",
-            "Validación biométrica just-in-time vía passkeys WebAuthn con fallback por deep link de WhatsApp",
-            "Memoria vectorial para matching difuso de precedentes en eventos de permisos previos",
-            "Decisiones de riesgo explicables con evidencia de grafo y vectores expuesta al usuario"
+            "Cotizaciones y notas de pedido con catálogo, opcionales y descuentos",
+            "Cliente por CUIT con consulta a AFIP",
+            "Tipo de cambio (BNA o manual) y condiciones de pago",
+            "Importación de lista de precios desde PDF",
+            "CRM, proveedores, compras y stock",
+            "Facturación electrónica ARCA en homologación",
+            "Panel de administración con sesión temporizada"
           ]
         }
       },
-      "status": "prototype",
+      "status": "production",
       "techStack": [
+        "React",
         "TypeScript",
-        "Next.js",
-        "MCP",
-        "Zod",
-        "viem",
-        "WebAuthn",
-        "ElevenLabs",
-        "Kapso",
-        "Vercel"
-      ],
-      "githubUrl": "https://github.com/Repetto-A/Consentinel",
-      "demoUrl": "https://consentinel.vercel.app",
-      "images": ["/projects/consentinel-1.png"],
-      "category": "AI / Security Infrastructure"
-    },
-    {
-      "id": "lavirginia-qc",
-      "locales": {
-        "en": {
-          "title": "Capsule Quality Control",
-          "short": "Computer vision system for industrial quality control, built with a custom PyTorch CNN and a Node.js validation backend to detect damaged or disordered coffee capsule packages on a real production line.",
-          "description": "La Virginia, one of Argentina's leading coffee brands, challenged us to automate quality control on their capsule production line. Human inspectors can't keep up with the speed of the line, and defective packages — broken capsules, spilled coffee, disordered layouts — were slipping through.\n\nI designed and trained a convolutional neural network in PyTorch using a custom dataset of capsule and package photos I captured myself. The model classifies packages as OK or defective. I also built the FastAPI inference service and the main Node.js + Express backend that orchestrates a two-stage validation: the local CNN runs first, then an AI Gateway multimodal model evaluates three axes (capsule damage, capsule disorder, packaging damage) as a fallback. The rule is conservative: if any axis fails, the package is rejected.\n\nBuilt in 6 hours. Awarded 2nd place and selected for Nvidia for Startups based on the quality of the solution and execution speed.",
-          "features": [
-            "Custom CNN trained in PyTorch on a self-built dataset of capsule and package photos",
-            "Two-stage validation pipeline: local CNN inference + AI Gateway multimodal fallback",
-            "Three-axis evaluation: capsule damage, capsule disorder, packaging integrity",
-            "Conservative decision rule: any single axis failure triggers rejection",
-            "FastAPI service serving the PyTorch model with graceful degradation if weights are missing",
-            "Node.js + Express backend with Prisma + PostgreSQL, Docker Compose orchestration",
-            "Image capture and upload flow with support for camera and manual photo input"
-          ]
-        },
-        "es": {
-          "title": "Control de Calidad de Cápsulas",
-          "short": "Sistema de visión artificial para control de calidad industrial, construido con una CNN propia en PyTorch y un backend de validación en Node.js para detectar cápsulas y empaques dañados o desordenados en una línea de producción real.",
-          "description": "La Virginia, una de las marcas de café líderes en Argentina, nos desafió a automatizar el control de calidad en su línea de producción de cápsulas. Los inspectores humanos no pueden seguir el ritmo de la línea, y los paquetes defectuosos — cápsulas rotas, café derramado, desorden — se escapaban.\n\nDiseñé y entrené una red convolucional en PyTorch usando un dataset propio de fotos de cápsulas y empaques que saqué yo mismo. El modelo clasifica paquetes como OK o defectuoso. También construí el servicio de inferencia en FastAPI y el backend principal en Node.js + Express que orquesta una validación en dos etapas: la CNN local corre primero, luego un modelo multimodal vía AI Gateway evalúa tres ejes (daño de cápsula, desorden de cápsulas, rotura de empaquetado) como fallback. La regla es conservadora: si falla un eje, se rechaza.\n\nConstruido en 6 horas. Premio al 2do lugar y seleccionados para Nvidia for Startups por la calidad de la solución y la velocidad de ejecución.",
-          "features": [
-            "CNN propia entrenada en PyTorch sobre un dataset construido con fotos de cápsulas y empaques",
-            "Pipeline de validación en dos etapas: inferencia CNN local + fallback multimodal vía AI Gateway",
-            "Evaluación en tres ejes: daño de cápsula, desorden de cápsulas, integridad del empaquetado",
-            "Regla de decisión conservadora: cualquier eje que falle dispara rechazo",
-            "Servicio FastAPI sirviendo el modelo PyTorch con degradación graceful si faltan los pesos",
-            "Backend Node.js + Express con Prisma + PostgreSQL, orquestación con Docker Compose",
-            "Flujo de captura y subida de imagen con soporte para cámara y foto manual"
-          ]
-        }
-      },
-      "status": "prototype",
-      "techStack": [
-        "Python",
-        "PyTorch",
+        "Vite",
+        "Tailwind CSS",
         "FastAPI",
-        "Node.js",
-        "Express",
-        "TypeScript",
-        "Prisma",
+        "SQLAlchemy",
         "PostgreSQL",
-        "Docker",
-        "Next.js"
+        "ReportLab"
       ],
-      "githubUrl": "https://github.com/Repetto-A/VirgIA",
-      "demoUrl": null,
-      "images": ["/projects/virgia-1.png", "/projects/virgia-2.png"],
-      "category": "AI / Industrial Vision"
+      "githubUrl": null,
+      "demoUrl": "https://cotizador.nexa.builders",
+      "images": ["/projects/agromaq-1.png", "/projects/agromaq-2.png", "/projects/agromaq-3.png"],
+      "category": "Management System"
     },
     {
       "id": "zorrito-finance",
@@ -386,100 +481,6 @@
         "/projects/zorrito-4.jpeg"
       ],
       "category": "Blockchain/DeFi"
-    },
-    {
-      "id": "braintumorai-web",
-      "locales": {
-        "en": {
-          "title": "Brain Tumor Classifier",
-          "short": "Deep learning brain tumor classifier running in your browser for full privacy. ~95% accuracy.",
-          "description": "AI-powered brain tumor classification running entirely in your browser with no server required, ensuring complete privacy. Transform PyTorch deep learning models into real-time web applications with ONNX Runtime Web. Features 95.4% test accuracy on 4 tumor classes (Glioma, Meningioma, Pituitary, No Tumor) with blazing fast 200-400ms predictions after warmup.",
-          "features": [
-            "100% client-side inference - images never leave your device",
-            "95.4% test accuracy on 7,000+ brain MRI images",
-            "WebGL-accelerated computation with 200-400ms predictions",
-            "4 tumor classes: Glioma, Meningioma, Pituitary, No Tumor",
-            "Offline-capable after first model load",
-            "Responsive design - works on any modern browser"
-          ]
-        },
-        "es": {
-          "title": "Clasificador de Tumores Cerebrales",
-          "short": "Clasificador de tumores cerebrales con deep learning ejecutándose en tu navegador para lograr privacidad total. ~95% de precisión.",
-          "description": "Clasificación de tumores cerebrales potenciada por IA que se ejecuta completamente en tu navegador sin necesidad de servidor, garantizando privacidad total. Transforma modelos de deep learning de PyTorch en aplicaciones web en tiempo real con ONNX Runtime Web. Presenta 95.4% de precisión en 4 clases de tumores (Glioma, Meningioma, Pituitaria, Sin Tumor) con predicciones ultra rápidas de 200-400ms después del calentamiento.",
-          "features": [
-            "Inferencia 100% del lado del cliente - las imágenes nunca salen de tu dispositivo",
-            "95.4% de precisión en más de 7,000 imágenes de resonancia magnética cerebral",
-            "Cómputo acelerado por WebGL con predicciones de 200-400ms",
-            "4 clases de tumores: Glioma, Meningioma, Pituitaria, Sin Tumor",
-            "Funciona sin conexión después de la primera carga del modelo",
-            "Diseño responsivo - funciona en cualquier navegador moderno"
-          ]
-        }
-      },
-      "status": "production",
-      "techStack": [
-        "Python",
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "PyTorch",
-        "Matplotlib",
-        "Pillow",
-        "NumPy",
-        "Scikit-learn"
-      ],
-      "githubUrl": "https://github.com/Repetto-A/BrainTumorAI-Web",
-      "demoUrl": "https://brain-tumor-ai-web.vercel.app",
-      "images": [
-        "/projects/braintumorai-1.jpg",
-        "/projects/braintumorai-2.jpg",
-        "/projects/braintumorai-3.jpg"
-      ],
-      "category": "AI/ML Research"
-    },
-    {
-      "id": "roxium-dao-ops",
-      "locales": {
-        "en": {
-          "title": "Roxium DAO Ops",
-          "short": "DAO management system that brings transparency and visibility over the status of proposals and tasks. 1st place PowerHouse Ecosystem prize at ETH Argentina.",
-          "description": "DAO operations platform built for ETH Argentina. Roxium brings transparency and visibility to DAOs by tracking proposals and tasks with full status history, dashboards and analytics, and AI-powered daily digests that summarize key factors and overall progress contributors need to pay attention to.",
-          "features": [
-            "Proposal and task tracking with full status history",
-            "Dashboards and analytics for DAO activity",
-            "AI-powered daily digest with key factor summaries",
-            "Overall progress overview for contributors",
-            "Bottleneck identification through status trends"
-          ]
-        },
-        "es": {
-          "title": "Roxium DAO Ops",
-          "short": "Sistema de gestión de DAOs que brinda transparencia y visibilidad sobre el estado de proposals y tasks. 1er premio del ecosistema PowerHouse en ETH Argentina.",
-          "description": "Plataforma de operaciones para DAOs construida para ETH Argentina. Roxium brinda transparencia y visibilidad al trackear proposals y tasks con historial de estados completo, dashboards, analytics y resúmenes diarios potenciados con IA que sintetizan los factores clave y el estado general al que los contribuidores deben prestarle atención.",
-          "features": [
-            "Tracking de proposals y tasks con historial de estados completo",
-            "Dashboards y analytics de actividad del DAO",
-            "Resumen diario potenciado con IA con factores clave",
-            "Vista general del progreso para contribuidores",
-            "Identificación de cuellos de botella a través de tendencias de estado"
-          ]
-        }
-      },
-      "status": "production",
-      "techStack": [
-        "TypeScript",
-        "Next.js",
-        "React",
-        "PowerHouse",
-        "Vetra",
-        "LangChain",
-        "GraphQL",
-        "Tailwind CSS"
-      ],
-      "githubUrl": "https://github.com/Repetto-A/Roxium-DAO-Ops",
-      "category": "Blockchain/AI"
     }
   ]
 }

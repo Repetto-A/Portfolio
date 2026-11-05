@@ -105,6 +105,10 @@
       "AI / Social Impact": "AI / Social Impact"
     },
     "eyebrow": "Work",
+    "railLabel": "Projects carousel",
+    "railPrev": "Previous project",
+    "railNext": "Next project",
+    "railHint": "Swipe to see more. Nexa first.",
     "status": {
       "in-progress": "In Progress",
       "production": "Production",
@@ -150,7 +154,7 @@
   },
   "contact": {
     "form": {
-      "title": "Or write here",
+      "title": "Or a short note",
       "name": "Name",
       "email": "Email",
       "subject": "Subject",
@@ -160,7 +164,7 @@
       "projectType": "Project Type",
       "projectTypePlaceholder": "Select project type",
       "message": "Message",
-      "send": "Send Message",
+      "send": "Send",
       "sending": "Sending...",
       "namePlaceholder": "Your name",
       "emailPlaceholder": "your.email@example.com",
@@ -194,7 +198,10 @@
     "talkHint": "Thirty minutes, free of charge. We see if it fits.",
     "info": {
       "title": "Let's talk",
-      "description": "A 30-minute diagnostic chat, free of charge. Or write to me, or send a WhatsApp."
+      "description": "Thirty minutes, free of charge. Tell me what you want to execute. If it fits, we continue."
+    },
+    "quiet": {
+      "also": "Also"
     },
     "methods": {
       "email": "Email",

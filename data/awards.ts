@@ -311,7 +311,7 @@ export const awards: Award[] = [
   {
     id: "platanus-hack-2026",
     order: 4,
-    visible: true,
+    visible: false,
     title: {
       en: "ConSentinel",
       es: "ConSentinel",
@@ -362,7 +362,7 @@ export const awards: Award[] = [
   {
     id: "lavirginia-hackathon-2026",
     order: 5,
-    visible: true,
+    visible: false,
     title: {
       en: "Capsule Quality Control",
       es: "Control de Calidad de Cápsulas",

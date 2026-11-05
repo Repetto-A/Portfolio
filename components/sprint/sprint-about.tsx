@@ -41,8 +41,9 @@ const FACTS = [
     alimentos.
   </>,
   <>
-    Premios en NASA Space Apps (Local Award Winner y Global Nominee), ETH Global, Vercel Hackathon
-    2026 y Platanus Hack 2026. Las hackathons no las miro de afuera: las armo y las compito.
+    Premios destacados: Best PowerHouse App en ETH Argentina (Roxium), NASA Space Apps (FarmHero,
+    Local Award Winner y Global Nominee) y 2nd best dApp en ETH Global (Zorrito). Las hackathons no
+    las miro de afuera: las armo y las compito.
   </>,
 ] as const
 

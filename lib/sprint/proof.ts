@@ -5,32 +5,22 @@ export type SprintAward = {
 }
 
 /**
- * Premios enmarcados como credibilidad de ejecución, no como trofeos.
- * Orden: primero el caso con cliente industrial real (mapea 1:1 con la oferta),
- * después la marca más reconocible (NASA), después el resto por recencia.
+ * Premios destacados del portfolio (regla de Alejandro, 2026-11): exactamente 3.
+ * Platanus Hack (ConSentinel) y Vercel Hackathon (Virgia / La Virginia) quedan
+ * en las fichas de proyecto, no acá.
  */
 export const SPRINT_AWARDS: SprintAward[] = [
-  {
-    event: "Vercel Hackathon 2026",
-    result: "2º puesto + Nvidia for Startups",
-    project: "Visión artificial para control de calidad en La Virginia",
-  },
+  { event: "ETH Argentina 2025", result: "Best PowerHouse App", project: "Roxium DAO Ops" },
   {
     event: "NASA Space Apps 2025",
     result: "Local Award Winner y Global Nominee",
-    project: "Simulador educativo con datos satelitales",
-  },
-  {
-    event: "Platanus Hack 2026",
-    result: "Favorito del jurado",
-    project: "Kernel de permisos para agentes de IA",
+    project: "FarmHero",
   },
   {
     event: "ETH Global 2025",
     result: "2nd best dApp (Filecoin)",
-    project: "Escrow DeFi de ahorro gamificado",
+    project: "Zorrito Finance",
   },
-  { event: "ETH Argentina 2025", result: "Best PowerHouse App", project: "Operaciones de DAOs" },
 ]
 
 export type SprintPressLink = {
