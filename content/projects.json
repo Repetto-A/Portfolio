@@ -250,7 +250,11 @@
       ],
       "githubUrl": "https://github.com/Repetto-A/ML-FaceRecognizer",
       "demoUrl": "https://somoshuella.org",
-      "images": ["/projects/somoshuella-1.png"],
+      "images": [
+        "/projects/somoshuella-1.jpg",
+        "/projects/somoshuella-2.jpg",
+        "/projects/somoshuella-3.jpg"
+      ],
       "category": "AI / Social Impact"
     },
     {

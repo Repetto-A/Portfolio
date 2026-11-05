@@ -87,6 +87,13 @@ describe("projects data", () => {
     expect(roxium.githubUrl).toBe("https://github.com/Repetto-A/Roxium-Dao-Ops-Front")
   })
 
+  it("wires live Somos Huella product screenshots", () => {
+    const somos = projects.find((p) => p.id === "somos-huella")!
+    expect(somos.images.length).toBeGreaterThanOrEqual(2)
+    expect(somos.images[0]).toMatch(/^\/projects\/somoshuella-/)
+    expect(somos.demoUrl).toBe("https://somoshuella.org")
+  })
+
   it("keeps Nexa public figures at +50 communities and +3M people", () => {
     const nexa = projects.find((p) => p.id === "nexa")!
     const blob = JSON.stringify(nexa.locales)

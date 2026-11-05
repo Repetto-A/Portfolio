@@ -168,6 +168,7 @@ body {
   scrollbar-width: none;
   -ms-overflow-style: none;
   overflow-anchor: none;
+  -webkit-overflow-scrolling: touch;
 }
 .projects-rail::-webkit-scrollbar {
   display: none;

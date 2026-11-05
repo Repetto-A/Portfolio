@@ -24,7 +24,6 @@ import Image from "next/image"
 import projectsData from "@/content/projects.json"
 import { useTranslations, getTranslation, type Translations } from "@/lib/i18n-context"
 import { SprintCalendlyButton } from "@/components/sprint/sprint-calendly-button"
-import { cn } from "@/lib/utils"
 
 const categoryIcons = {
   "Web Application": Code,
@@ -39,6 +38,9 @@ const categoryIcons = {
   "AI / Industrial Vision": ScanLine,
   "AI / Social Impact": Eye,
 }
+
+const RAIL_GAP_PX = 16
+const DRAG_THRESHOLD_PX = 8
 
 interface Project {
   id: string
@@ -58,14 +60,6 @@ interface Project {
   category: keyof typeof categoryIcons
 }
 
-type CardVariant = "featured" | "standard" | "compact"
-
-function cardVariant(project: Project, index: number): CardVariant {
-  if (index === 0) return "featured"
-  if (project.id === "zorrito-finance") return "compact"
-  return "standard"
-}
-
 export function ProjectsSection() {
   const [translations, locale] = useTranslations()
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -74,6 +68,7 @@ export function ProjectsSection() {
   const [canScrollNext, setCanScrollNext] = useState(true)
   const projectsRef = useRef<Map<string, Project>>(new Map())
   const railRef = useRef<HTMLDivElement>(null)
+  const gestureRef = useRef({ x: 0, scroll: 0, dragged: false })
 
   const statusConfig = getStatusConfig(translations)
 
@@ -105,8 +100,7 @@ export function ProjectsSection() {
     const el = railRef.current
     if (!el) return
     const first = el.querySelector<HTMLElement>("[data-rail-card]")
-    const gap = 16
-    const delta = first ? first.getBoundingClientRect().width + gap : el.clientWidth * 0.72
+    const delta = first ? first.getBoundingClientRect().width + RAIL_GAP_PX : el.clientWidth * 0.82
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     el.scrollBy({ left: direction * delta, behavior: reduce ? "auto" : "smooth" })
   }, [])
@@ -121,14 +115,27 @@ export function ProjectsSection() {
     setSelectedProject(null)
   }, [])
 
+  const wasRailGesture = useCallback(() => {
+    const el = railRef.current
+    const gesture = gestureRef.current
+    const scrolled = el ? Math.abs(el.scrollLeft - gesture.scroll) > DRAG_THRESHOLD_PX : false
+    return gesture.dragged || scrolled
+  }, [])
+
   useEffect(() => {
     const el = railRef.current
     if (!el) return
     updateRailState()
-    el.addEventListener("scroll", updateRailState, { passive: true })
+    const onScroll = () => {
+      if (Math.abs(el.scrollLeft - gestureRef.current.scroll) > DRAG_THRESHOLD_PX) {
+        gestureRef.current.dragged = true
+      }
+      updateRailState()
+    }
+    el.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", updateRailState)
     return () => {
-      el.removeEventListener("scroll", updateRailState)
+      el.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", updateRailState)
     }
   }, [updateRailState])
@@ -193,10 +200,37 @@ export function ProjectsSection() {
           <div className="relative mt-10 min-w-0">
             <div
               ref={railRef}
-              className="projects-rail flex w-full min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 pt-1 touch-pan-x"
+              className="projects-rail flex w-full min-w-0 snap-x snap-proximity gap-4 overflow-x-auto overscroll-x-contain pb-2 pt-1 touch-pan-x"
               role="region"
               aria-label={getTranslation(translations, "projects.railLabel")}
               tabIndex={0}
+              onPointerDown={(event) => {
+                if (event.pointerType === "mouse" && event.button !== 0) return
+                gestureRef.current = {
+                  x: event.clientX,
+                  scroll: railRef.current?.scrollLeft ?? 0,
+                  dragged: false,
+                }
+              }}
+              onPointerMove={(event) => {
+                if (Math.abs(event.clientX - gestureRef.current.x) > DRAG_THRESHOLD_PX) {
+                  gestureRef.current.dragged = true
+                }
+              }}
+              onPointerCancel={() => {
+                gestureRef.current.dragged = true
+              }}
+              onPointerUp={() => {
+                const el = railRef.current
+                if (el && Math.abs(el.scrollLeft - gestureRef.current.scroll) > DRAG_THRESHOLD_PX) {
+                  gestureRef.current.dragged = true
+                }
+              }}
+              onClickCapture={(event) => {
+                if (!wasRailGesture()) return
+                event.preventDefault()
+                event.stopPropagation()
+              }}
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight") {
                   event.preventDefault()
@@ -207,37 +241,29 @@ export function ProjectsSection() {
                 }
               }}
             >
-              {projects.map((project, index) => {
-                const variant = cardVariant(project, index)
-                return (
-                  <div
-                    key={project.id}
-                    data-rail-card
-                    className={cn(
-                      "snap-start shrink-0",
-                      variant === "featured" && "w-[min(80%,38rem)]",
-                      variant === "standard" && "w-[min(76%,20.5rem)]",
-                      variant === "compact" && "w-[min(62%,15.5rem)]"
-                    )}
-                  >
-                    <ProjectCard
-                      project={project}
-                      locale={locale}
-                      translations={translations}
-                      statusConfig={statusConfig}
-                      variant={variant}
-                      index={index}
-                      onOpen={handleProjectModalOpen}
-                    />
-                  </div>
-                )
-              })}
-              <div className="w-2 shrink-0 snap-end" aria-hidden />
+              {projects.map((project, index) => (
+                <div
+                  key={project.id}
+                  data-rail-card
+                  className="h-auto w-[min(82%,20.5rem)] shrink-0 snap-start"
+                >
+                  <ProjectCard
+                    project={project}
+                    locale={locale}
+                    translations={translations}
+                    statusConfig={statusConfig}
+                    index={index}
+                    quiet={project.id === "zorrito-finance"}
+                    onOpen={handleProjectModalOpen}
+                  />
+                </div>
+              ))}
+              <div className="w-3 shrink-0" aria-hidden />
             </div>
             {canScrollNext ? (
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent sm:w-20"
+                className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-background to-transparent sm:w-16"
               />
             ) : null}
           </div>
@@ -274,66 +300,45 @@ function ProjectCard({
   locale,
   translations,
   statusConfig,
-  variant,
   index,
+  quiet,
   onOpen,
 }: {
   project: Project
   locale: string
   translations: Translations
   statusConfig: ReturnType<typeof getStatusConfig>
-  variant: CardVariant
   index: number
+  quiet: boolean
   onOpen: (project: Project) => void
 }) {
   const IconComponent = categoryIcons[project.category] || Code
   const statusStyle =
     statusConfig[project.status as keyof typeof statusConfig] || statusConfig["in-progress"]
   const projectContent = project.locales[locale] || project.locales["en"]
-  const featured = variant === "featured"
-  const compact = variant === "compact"
 
   return (
     <Card
       id={`project-${project.id}`}
       data-project-id={project.id}
-      data-rail-variant={variant}
       onClick={() => onOpen(project)}
-      className={cn(
-        "group flex h-full cursor-pointer flex-col overflow-hidden border-border transition-colors duration-300 hover:border-[var(--sprint-accent)]/50",
-        compact && "gap-4 py-4 opacity-90 hover:opacity-100"
-      )}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden border-border transition-colors duration-300 hover:border-[var(--sprint-accent)]/50"
     >
       {project.images?.[0] ? (
-        <div
-          className={cn(
-            "relative flex-shrink-0 overflow-hidden bg-muted",
-            compact
-              ? "-mt-4 aspect-[16/11]"
-              : featured
-                ? "-mt-6 aspect-[16/10]"
-                : "-mt-6 aspect-video"
-          )}
-        >
+        <div className="relative aspect-video flex-shrink-0 overflow-hidden bg-muted -mt-6">
           <Image
             src={project.images[0]}
             alt={projectContent.title}
             fill
             priority={index === 0}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes={
-              featured
-                ? "(max-width: 640px) 88vw, 38rem"
-                : compact
-                  ? "(max-width: 640px) 68vw, 16rem"
-                  : "(max-width: 640px) 78vw, 20.5rem"
-            }
+            sizes="(max-width: 640px) 82vw, 20.5rem"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         </div>
       ) : null}
 
-      <CardHeader className={cn("space-y-3 pb-3", compact && "px-4 py-0")}>
+      <CardHeader className="space-y-3 pb-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
             <IconComponent className="h-4 w-4 shrink-0 text-primary" aria-hidden />
@@ -341,48 +346,34 @@ function ProjectCard({
               {statusStyle.label}
             </Badge>
           </div>
-          {compact ? null : (
-            <Badge variant="secondary" className="whitespace-nowrap text-xs">
-              {getTranslation(translations, `projects.categories.${project.category}`) ||
-                project.category}
-            </Badge>
-          )}
+          <Badge variant="secondary" className="whitespace-nowrap text-xs">
+            {getTranslation(translations, `projects.categories.${project.category}`) ||
+              project.category}
+          </Badge>
         </div>
 
-        <CardTitle
-          className={cn(
-            "pointer-events-none leading-snug tracking-tight",
-            featured ? "text-xl sm:text-2xl" : compact ? "text-base" : "text-lg"
-          )}
-        >
+        <CardTitle className="pointer-events-none text-lg leading-snug tracking-tight">
           <span className="w-full text-left underline-offset-4 group-hover:underline">
             {projectContent.title}
           </span>
         </CardTitle>
       </CardHeader>
 
-      <CardContent
-        className={cn("flex flex-1 flex-col space-y-4 pt-0", compact && "space-y-3 px-4")}
-      >
-        <p
-          className={cn(
-            "text-sm leading-relaxed text-muted-foreground",
-            featured ? "line-clamp-4" : compact ? "line-clamp-2" : "line-clamp-3"
-          )}
-        >
+      <CardContent className="flex flex-1 flex-col space-y-4 pt-0">
+        <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
           {projectContent.short}
         </p>
 
-        {compact || project.techStack.length === 0 ? null : (
+        {quiet || project.techStack.length === 0 ? null : (
           <div className="flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, featured ? 5 : 3).map((tech) => (
+            {project.techStack.slice(0, 3).map((tech) => (
               <Badge key={tech} variant="outline" className="text-xs">
                 {tech}
               </Badge>
             ))}
-            {project.techStack.length > (featured ? 5 : 3) ? (
+            {project.techStack.length > 3 ? (
               <Badge variant="outline" className="text-xs text-muted-foreground">
-                +{project.techStack.length - (featured ? 5 : 3)}
+                +{project.techStack.length - 3}
               </Badge>
             ) : null}
           </div>
@@ -427,18 +418,16 @@ function ProjectCard({
             </Link>
           </div>
 
-          {compact ? null : (
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center px-2.5 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              onClick={(e) => {
-                e.stopPropagation()
-                onOpen(project)
-              }}
-            >
-              {getTranslation(translations, "projects.cta.learnMore")}
-            </button>
-          )}
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center px-2.5 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onClick={(e) => {
+              e.stopPropagation()
+              onOpen(project)
+            }}
+          >
+            {getTranslation(translations, "projects.cta.learnMore")}
+          </button>
         </div>
       </CardContent>
     </Card>
