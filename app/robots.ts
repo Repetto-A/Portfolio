@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/_next/", "/admin/"],
+      disallow: ["/api/", "/_next/", "/admin/", "/conectar"],
     },
     sitemap: "https://www.repetto-a.com/sitemap.xml",
   }
