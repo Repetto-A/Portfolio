@@ -1,6 +1,6 @@
-# Rediseño: seis variantes
+# Rediseño: nueve variantes
 
-En `/variants` se puede filtrar por audiencia, ancho de captura y tema. La primera pantalla cambia según la pregunta de quien evalúa. Las seis rutas mantienen los mismos casos, en el mismo orden y con los mismos hechos, en español e inglés.
+En `/variants` se puede filtrar por audiencia, ancho de captura y tema. El filtro Capacitaciones aísla las tres propuestas comerciales. Las nueve rutas mantienen los mismos casos, en el mismo orden y con los mismos hechos, en español e inglés.
 
 | Ruta  | Nombre              | Tema por defecto | Tipografías                         |
 | ----- | ------------------- | ---------------- | ----------------------------------- |
@@ -10,19 +10,40 @@ En `/variants` se puede filtrar por audiencia, ancho de captura y tema. La prime
 | `/v4` | Contra reloj        | Sistema          | Archivo + JetBrains Mono            |
 | `/v5` | Índice de pruebas   | Oscuro           | Space Grotesk + JetBrains Mono      |
 | `/v6` | Dónde poner el límite | Claro          | Instrument Serif + Inter            |
+| `/v7` | El taller           | Claro            | Instrument Serif + Inter            |
+| `/v8` | La hoja de ruta     | Oscuro           | Inter + JetBrains Mono              |
+| `/v9` | Después del taller  | Claro            | Inter                               |
 
 ## Recomendación
 
-Seguiría con **v1 + v5**. Abriría con la fábrica y una captura del cotizador. Ahí se entiende qué problema encontró Alejandro, qué construyó y qué usa hoy el cliente. Debajo pondría el índice de v5 con el selector Negocio / Ingeniería. Así, quien busca contratarlo puede contrastar ese primer caso con otros cinco sin leer seis historias completas.
+**Para vender capacitación: v7 + v8.** Abriría con una tarea reconocible y dejaría probar el ejercicio antes de pedir una reunión. En Ventas, por ejemplo, la IA promete entregar el viernes cuando el comprador solo pidió esa fecha. La corrección muestra qué enseña Alejandro. Después mostraría la decisión que compra gerencia: mantener la herramienta, cambiarla o probar un desarrollo. El servicio tiene valor aunque nunca se escriba código. Reservaría v9 para empresas que ya invirtieron en formación y no saben qué cambió.
+
+**Para vender ingeniería: v1 + v5.** Abriría con la fábrica y una captura del cotizador. Ahí se entiende qué problema encontró Alejandro, qué construyó y qué usa hoy el cliente. Debajo pondría el índice de v5 con el selector Negocio / Ingeniería. Así, quien busca contratarlo puede contrastar ese primer caso con otros cinco sin leer seis historias completas.
 
 No abriría con el índice solo: obliga a elegir un proyecto antes de saber por qué importa. Tampoco con un premio: ganar una hackathon no demuestra por sí solo que puedas resolver una operación diaria. Para una postulación específica de IA, en cambio, mandaría **v2** directamente. Permite discutir la diferencia entre encontrar una coincidencia e identificar a una persona, con el código a mano.
+
+## Qué compra la empresa
+
+Lectura de ofertas públicas, no un ranking ni una comparación de resultados. Las referencias comerciales no aparecen en el sitio como clientes ni se usan como evidencia de Alejandro.
+
+| Referencia | Lo que ofrece o recomienda | Decisión para el portfolio |
+| --- | --- | --- |
+| [CRIA](https://somoscria.ar/) | Formación aplicada, referentes internos y trabajo con directivos | Explicar quién puede repetir el método cuando termina el taller |
+| [Mate & Build](https://mateandbuild.com.ar/arranque) y su [buildathon](https://mateandbuild.com.ar/buildathon) | Ejercicios con tareas propias o jornada de construcción con demo | Separar lo que sabe hacer el equipo de lo que habría que desarrollar |
+| [Coderhouse](https://www.coderhouse.com/es/empresas/cursos-abiertos) | Cupos de cursos en vivo y gestión por empresa | Mostrar una muestra de trabajo, además de preguntar por uso |
+| [Digital House](https://www.digitalhouse.com/landing/ai-digital-innovation-globant-b2bform) | Programa de innovación para líderes | Darle a gerencia una decisión concreta que pueda compartir |
+| [Aithor](https://aithor.co/capacitacion-ia-empresas) | Programa con plataforma y casos del equipo | Mostrar el ejercicio antes de contratar, sin exigir registro |
+| [Bravence](https://bravence.com.ar/plan-de-ia-para-empresas) | Hoja de ruta con indicador inicial y prioridades | Distinguir uso declarado de calidad observada, sin proyectar ahorros |
+
+El comprador puede pedir una capacitación, un roadmap o una revisión de adopción por separado. La ficha imprimible muestra un ejemplo combinado, no una oferta cerrada. Antes de publicarla en la home hay que confirmar alcance, condiciones de grabación, quién participa y cuándo se vuelve a medir. Las encuestas comparan el mismo período de referencia al inicio y al cierre. Los ejercicios son ficticios, no resultados de clientes. La autoevaluación orienta, no mide adopción por sí sola. Las respuestas quedan en memoria y no se incluyen en el correo.
 
 ## Arquitectura
 
 - `content/curated.ts`: única fuente de hechos, en español e inglés. Sale de `projects.json` y `awards.ts` de `portfolio-sprint-premium` y de la rama `cursor/update-repetto-profile-copy-40e9` (Prognosia). No se mergeó ninguna de esas ramas.
 - `components/variants/shared.tsx`: shell con idioma, tema por variante, skip link, header, imágenes con `next/image` y links externos.
 - `components/variants/base.css`: reset, foco visible, objetivos táctiles de 44 px y `prefers-reduced-motion`.
-- `components/variants/vN.tsx` y `vN.css`: una presentación por variante.
+- `components/variants/vN.tsx` y `vN.css`: una presentación por variante de v1 a v6.
+- `content/training.ts` separa la oferta y los ejemplos de las credenciales. `app/(training)` comparte la presentación comercial de `components/variants/training.tsx` y el archivo de proyectos de `work-archive.tsx` sin cambiar las primeras seis variantes.
 - `lib/variant-meta.ts`: metadata y Open Graph por variante, con `noindex`. El canonical sigue apuntando a la home.
 - `/sprint` y `/conectar` no existen en `main` y no se tocaron.
 
@@ -96,6 +117,20 @@ Gerencia. La pregunta sobre delegar pagos a un agente abre una discusión sobre 
 - Movimiento: GSAP con ScrollTrigger. Barra de progreso, numeral romano con parallax y aparición escalonada. Todo dentro de `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`.
 - Skills: gsap-core, gsap-react, gsap-scrolltrigger, gsap-performance, emil-design-eng.
 
+### v7 El taller
+
+Steep (titular serif y subrayado durazno) e Intercom (papel cálido, líneas finas y botones de alto contraste). El fondo claro `#faf6ea` y la ficha con solapas evocan el material del taller. En oscuro la ficha conserva una superficie más clara. La tarea, el ejercicio de revisión, la propuesta para imprimir y el correo comparten la selección de área.
+
+### v8 La hoja de ruta
+
+Ramp (un único resaltador y tipografía ajustada) y Raycast (instrumento oscuro). La línea lima `#d0f864` marca la etapa activa sobre `#0c1311`. En claro pasa a verde oscuro para mantener contraste. Tres controles cambian un ejemplo de I+D. El relieve es una ilustración, no una curva de rendimiento.
+
+### v9 Después del taller
+
+Figma (galería blanca para la foto) y UI Blueprint (divisiones finas y acento rojo). Inter de alto peso y un corte horizontal separan la presentación de la autoevaluación. La foto corresponde a ConSentinel, no se presenta como una capacitación. El modo oscuro usa tinta cálida y coral para las acciones.
+
+Las tres usan separación fluida de 48 a 108 px entre secciones, controles de al menos 44 px, dos columnas que se apilan en tablet y una hoja de impresión sin navegación. Skills: nextjs y react-best-practices.
+
 Las skills taste, gsap, nothing-design, interface-design y emil-design-eng no estaban en el repo. Se leyeron desde sus repos públicos y no se agregaron al proyecto.
 
 ## Verificación
@@ -104,9 +139,10 @@ Scripts en `scripts/`, todos contra `pnpm build && pnpm start`:
 
 | Script                   | Qué verifica                                                                  |
 | ------------------------ | ----------------------------------------------------------------------------- |
-| `variant-shots.mjs`      | 36 capturas (390/768/1440, claro y oscuro). Comprueba ancho y h1 también a 1024 px |
-| `variant-axe.mjs`        | axe WCAG 2.1 A/AA en las 7 rutas, claro y oscuro, 390 y 1440                  |
-| `variant-facts.mjs`      | 120 textos comunes en español en el DOM de cada variante, más seis resúmenes en v5 |
+| `variant-shots.mjs`      | 54 capturas (390/768/1440, claro y oscuro). Comprueba ancho y h1 también a 1024 px |
+| `variant-axe.mjs`        | axe WCAG 2.1 A/AA en las 10 rutas, claro y oscuro, 390 y 1440                  |
+| `variant-facts.mjs`      | 120 textos comunes en español en el DOM de cada variante, más seis resúmenes en v5 y v7 a v9 |
+| `variant-training.mjs` | ES/EN, áreas, correo sin enviar, etapas, autoevaluación, impresión A4, filtro y controles táctiles |
 | `variant-lighthouse.sh`  | Lighthouse mobile y desktop por variante                                      |
 
 Resultados locales:
@@ -119,6 +155,9 @@ Resultados locales:
 | v4       | 95          | 100          | 100           | 96             | 0   |
 | v5       | 96          | 100          | 100           | 96             | 0   |
 | v6       | 96          | 100          | 100           | 96             | 0   |
+| v7       | 95          | 100          | 100           | 96             | 0   |
+| v8       | 95          | 100          | 100           | 96             | 0   |
+| v9       | 96          | 100          | 100           | 96             | 0   |
 
 Notas de la medición:
 

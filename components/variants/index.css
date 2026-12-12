@@ -59,6 +59,12 @@
 }
 .ix-bar > div {
   border: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+  .ix-bar > div:first-child button {
+    flex-basis: 50%;
+  }
 }
 .ix-bar button {
   font-size: 0.875rem;

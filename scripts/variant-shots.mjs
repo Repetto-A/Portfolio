@@ -3,7 +3,7 @@
 import { chromium } from "@playwright/test"
 
 const base = process.argv[2] ?? "http://localhost:3000"
-const variants = ["v1", "v2", "v3", "v4", "v5", "v6"]
+const variants = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"]
 const viewports = [
   { width: 1440, height: 900 },
   { width: 1024, height: 768 },
@@ -51,6 +51,6 @@ await browser.close()
 console.log(
   failed
     ? `${failed} failures`
-    : "36 screenshots, 48 layouts including 1024px, no overflow, one h1 each"
+    : "54 screenshots, 72 layouts including 1024px, no overflow, one h1 each"
 )
 process.exit(failed ? 1 : 0)

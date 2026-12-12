@@ -1,5 +1,5 @@
 /**
- * Curated content shared by the six redesign variants (/v1 to /v6).
+ * Curated content shared by the portfolio variants.
  * Sources: content/projects.json and data/awards.ts from portfolio-sprint-premium,
  * Prognosia and profile copy from cursor/update-repetto-profile-copy-40e9.
  * Variants change layout, type and motion. They never change these facts.
@@ -834,6 +834,39 @@ export const ui = {
 } satisfies Record<string, L>
 
 export const variantsMeta = [
+  {
+    id: "v7",
+    training: true,
+    name: { es: "El taller", en: "The workshop" },
+    audience: "business",
+    idea: {
+      es: "Elegí un área y probá con qué tarea trabajaría tu equipo en la capacitación.",
+      en: "Pick a team to preview a practical training exercise.",
+    },
+    defaultTheme: "light",
+  },
+  {
+    id: "v8",
+    training: true,
+    name: { es: "La hoja de ruta", en: "The roadmap" },
+    audience: "business",
+    idea: {
+      es: "Una propuesta que gerencia puede evaluar sin comprometerse a desarrollar software.",
+      en: "A proposal management can assess without committing to a software build.",
+    },
+    defaultTheme: "dark",
+  },
+  {
+    id: "v9",
+    training: true,
+    name: { es: "Después del taller", en: "After the workshop" },
+    audience: "business",
+    idea: {
+      es: "Una autoevaluación para decidir qué necesita el equipo y cómo medir la adopción.",
+      en: "Assess what your team needs and how to measure adoption.",
+    },
+    defaultTheme: "light",
+  },
   {
     id: "v1",
     name: { es: "La fábrica", en: "The factory" },

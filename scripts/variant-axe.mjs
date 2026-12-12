@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test"
 import { AxeBuilder } from "@axe-core/playwright"
 
 const base = process.argv[2] ?? "http://localhost:3000"
-const routes = ["v1", "v2", "v3", "v4", "v5", "v6", "variants"]
+const routes = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "variants"]
 const browser = await chromium.launch()
 let total = 0
 for (const route of routes) {

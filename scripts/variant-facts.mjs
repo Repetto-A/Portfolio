@@ -1,4 +1,4 @@
-// Checks that every Spanish fact string in content/curated.ts is rendered by all six variants.
+// Checks Spanish fact strings from content/curated.ts across all variants.
 // Usage: pnpm build && pnpm start, then: node scripts/variant-facts.mjs [baseUrl]
 import { readFileSync } from "node:fs"
 import { chromium } from "@playwright/test"
@@ -16,10 +16,10 @@ const norm = (text) => text.replace(/\s+/g, " ").toLowerCase()
 
 const browser = await chromium.launch()
 let missing = 0
-for (const id of ["v1", "v2", "v3", "v4", "v5", "v6"]) {
+for (const id of ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"]) {
   const page = await browser.newPage()
   await page.goto(`${base}/${id}`, { waitUntil: "networkidle" })
-  const strings = extract(id === "v5" ? common + outcomes : common)
+  const strings = extract(["v5", "v7", "v8", "v9"].includes(id) ? common + outcomes : common)
   const text = norm(await page.locator(".vx").textContent())
   const absent = [...new Set(strings)].filter((value) => !text.includes(norm(value)))
   missing += absent.length

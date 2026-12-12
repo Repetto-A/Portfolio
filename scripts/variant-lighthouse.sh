@@ -7,7 +7,7 @@ OUT="${2:-.lighthouse}"
 CHROME_PATH="${CHROME_PATH:-$(node -e 'import("@playwright/test").then((m) => console.log(m.chromium.executablePath()))')}"
 export CHROME_PATH
 mkdir -p "$OUT"
-for id in v1 v2 v3 v4 v5 v6; do
+for id in v1 v2 v3 v4 v5 v6 v7 v8 v9; do
   for mode in mobile desktop; do
     preset=()
     [ "$mode" = desktop ] && preset=(--preset=desktop)

@@ -6,7 +6,7 @@ import "@/components/variants/index.css"
 export const metadata = genMetadata({
   title: "Variantes de rediseño",
   description:
-    "Seis variantes de rediseño del portfolio de Alejandro Repetto, lado a lado, con el mismo contenido.",
+    "Nueve variantes del portfolio de Alejandro Repetto: capacitaciones, roadmap de IA y proyectos.",
   noindex: true,
 })
 

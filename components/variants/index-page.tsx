@@ -7,11 +7,12 @@ import { profile, variantsMeta, type L } from "@/content/curated"
 import { LangToggle, ThemeToggle, VariantShell, useV } from "./shared"
 
 const copy = {
-  title: { es: "Seis formas de presentar mi trabajo", en: "Six ways to present my work" },
+  title: { es: "Nueve formas de presentar mi trabajo", en: "Nine ways to present my work" },
   intro: {
-    es: "Para gerencia, empezá por la fábrica. Si buscás perfil técnico, mirá bajo el capó. Para evaluar las dos cosas, abrí el índice de pruebas.",
-    en: "For a business case, start with the factory. For engineering, look under the hood. To see both, open the index of proof.",
+    es: "Para capacitar a tu equipo, probá el taller. Si tenés que decidir una inversión, mirá la hoja de ruta. Para evaluar mi trabajo técnico, abrí el índice de pruebas.",
+    en: "Try the workshop for team training, the roadmap for investment decisions or the index of proof to assess my engineering work.",
   },
+  training: { es: "Capacitaciones", en: "Training" },
   business: { es: "Gerencia", en: "Management" },
   engineering: { es: "Recruiter tech", en: "Tech recruiter" },
   both: { es: "Ambos perfiles", en: "Both audiences" },
@@ -28,7 +29,7 @@ const copy = {
 
 function Body() {
   const { t, theme } = useV()
-  const [filter, setFilter] = useState<"all" | "business" | "engineering">("all")
+  const [filter, setFilter] = useState<"all" | "training" | "business" | "engineering">("all")
   const [mode, setMode] = useState<"default" | "light" | "dark">("default")
   const [width, setWidth] = useState(1440)
   return (
@@ -45,7 +46,7 @@ function Body() {
         <p className="ix-intro">{t(copy.intro)}</p>
         <div className="ix-bar">
           <div role="group" aria-label={t(copy.audience)}>
-            {(["all", "business", "engineering"] as const).map((key) => (
+            {(["all", "training", "business", "engineering"] as const).map((key) => (
               <button
                 key={key}
                 type="button"
@@ -78,7 +79,11 @@ function Body() {
         </div>
         <ol className="ix-gallery" data-width={width}>
           {variantsMeta
-            .filter((v) => filter === "all" || v.audience === "both" || filter === v.audience)
+            .filter((v) =>
+              filter === "training"
+                ? "training" in v
+                : filter === "all" || v.audience === "both" || filter === v.audience
+            )
             .map((v) => {
               const original = v.defaultTheme === "system" ? theme : v.defaultTheme
               const shotTheme = mode === "default" ? original : mode
