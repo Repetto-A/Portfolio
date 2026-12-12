@@ -1,0 +1,212 @@
+/* Shared reset and behavior for /v1 to /v6. Each variant sets its own tokens. */
+.vx {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+.vx *,
+.vx *::before,
+.vx *::after {
+  box-sizing: border-box;
+}
+:where(.vx) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table) {
+  margin: 0;
+  padding: 0;
+}
+:where(.vx) :where(ul, ol) {
+  list-style: none;
+}
+:where(.vx) a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+:where(.vx) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:where(.vx) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.vx :focus-visible {
+  outline: 2px solid var(--focus, var(--fg));
+  outline-offset: 3px;
+}
+.vx :is(a, button, summary) {
+  min-width: 44px;
+}
+.vx [id] {
+  scroll-margin-top: 5.5rem;
+}
+.vx-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--fg);
+  color: var(--bg) !important;
+}
+.vx-skip:focus {
+  left: 0.5rem;
+}
+.vx-ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.6rem;
+}
+.vx-ctl [data-on="true"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.vx-ctl-sep {
+  margin: 0 0.2em;
+}
+.vx-ctl:active {
+  transform: scale(0.96);
+}
+.vx-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.vx-header-ctls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.vx-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.vx-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+.vx-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.vx-menu-btn {
+  display: none;
+}
+@media (max-width: 899px) {
+  .vx-menu-btn {
+    display: inline-flex;
+  }
+  .vx-nav {
+    display: none;
+  }
+  .vx-header[data-open="true"] .vx-nav {
+    display: block;
+  }
+  .vx-nav ul {
+    flex-direction: column;
+  }
+  .vx-nav a {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+.vx-arrow {
+  display: inline-block;
+  transition: transform 180ms ease;
+}
+.vx a:hover .vx-arrow {
+  transform: translate(2px, -2px);
+}
+.vx-status {
+  white-space: nowrap;
+}
+.vx-actions {
+  display: flex;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+.vx-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.vx-actions a:first-child {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0 1.2rem;
+  text-decoration: none;
+}
+.vx-actions a:hover {
+  color: var(--accent);
+}
+.vx-actions a:first-child:hover {
+  color: var(--bg);
+  background: var(--fg);
+}
+.vx a:active,
+.vx button:active {
+  opacity: 0.75;
+}
+.vx-header .vx-nav-all {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .vx .vx-header-bar {
+    gap: 0.25rem;
+  }
+  .vx .vx-header-ctls {
+    gap: 0;
+  }
+  .vx .vx-ctl {
+    padding-inline: 0.45rem;
+  }
+  .vx .vx-brand {
+    line-height: 1.1;
+  }
+}
+:root:has(.vx[data-theme="dark"]) {
+  color-scheme: dark;
+}
+:root:has(.vx[data-theme="light"]) {
+  color-scheme: light;
+}
+:root:has(.vx) body {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx *,
+  .vx *::before,
+  .vx *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
