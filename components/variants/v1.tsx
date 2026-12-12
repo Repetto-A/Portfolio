@@ -19,41 +19,61 @@ function Body() {
     <>
       <VHeader brand={<span>{profile.name}</span>} />
       <main id="contenido">
-        <section className="v1-hero">
-          <p className="v1-kicker">
-            {t(profile.role)} · {profile.location}
-          </p>
-          <h1>{t(profile.headline)}</h1>
-          <div className="v1-cols">
-            <div className="v1-main">
-              <p className="v1-lead">{t(profile.intro)}</p>
-              <ol className="v1-axes">
-                {axes.map((axis) => (
-                  <li key={axis.id}>
-                    <span className="v1-num">{axis.index}</span>
-                    <h2>{t(axis.title)}</h2>
-                    <p>{t(axis.body)}</p>
-                  </li>
-                ))}
-              </ol>
+        <section className="v1-cover">
+          <div className="v1-story">
+            <p className="v1-kicker">
+              {t(profile.role)} / {profile.location}
+            </p>
+            <h1>
+              {t({ es: "Una fábrica,", en: "One factory," })}{" "}
+              <em>{t({ es: "demasiadas planillas.", en: "too many spreadsheets." })}</em>
+            </h1>
+            <p>
+              {t({
+                es: "Agromaq necesitaba cotizar maquinaria sin juntar datos de distintas planillas. Construí un sistema que conecta cada presupuesto con el cliente, el pedido y el stock.",
+                en: "Agromaq needed to quote machinery without piecing together spreadsheets. I built a system that connects each quote to the customer, order and inventory.",
+              })}
+            </p>
+            <div className="vx-actions">
+              <a href="#agromaq">{t(ui.readCase)} ↓</a>
+              <a href={`mailto:${profile.email}`}>
+                {t({ es: "Hablemos de tu caso", en: "Tell me about yours" })} ↗
+              </a>
             </div>
-            <aside className="v1-margin" aria-label={t(ui.credentials)}>
-              <Shot
-                shot={profile.portrait}
-                sizes="(max-width: 899px) 120px, 200px"
-                priority
-                className="v1-portrait"
-              />
-              <p className="v1-label">{t(ui.credentials)}</p>
-              <ul className="v1-creds">
-                {credentials.map((item) => (
-                  <li key={item.es}>{t(item)}</li>
-                ))}
-              </ul>
-            </aside>
           </div>
+          <figure>
+            <div className="v1-print">
+              <Shot shot={featured[4].shots[0]} sizes="(max-width: 899px) 90vw, 550px" priority />
+            </div>
+            <figcaption>
+              Fig. 01 / Agromaq{" "}
+              <span>{t({ es: "Cotización lista para emitir", en: "Quote ready to issue" })}</span>
+            </figcaption>
+          </figure>
         </section>
-
+        <div className="v1-notes">
+          <a href="#nexa">
+            <span className="v1-kicker">NEXA ↘</span>
+            {t({
+              es: "Fundé una red de más de 50 comunidades.",
+              en: "I founded a network of over 50 communities.",
+            })}
+          </a>
+          <a href="#somos-huella">
+            <span className="v1-kicker">Somos Huella ↘</span>
+            {t({
+              es: "La IA compara rostros. Una persona verifica.",
+              en: "AI compares faces. A human verifies.",
+            })}
+          </a>
+          <a href="#comunidad">
+            <span className="v1-kicker">UCEL / CRIA ↘</span>
+            {t({
+              es: "Enseño IA a profesionales y equipos.",
+              en: "I teach AI to professionals and teams.",
+            })}
+          </a>
+        </div>
         <section id="proyectos" className="v1-section">
           <header className="v1-sechead">
             <p className="v1-label">{t(ui.index)}</p>
@@ -188,6 +208,36 @@ function Body() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="v1-section">
+          <div className="v1-cols">
+            <div className="v1-main">
+              <h2>{t(ui.about)}</h2>
+              <ol className="v1-axes">
+                {axes.map((axis) => (
+                  <li key={axis.id}>
+                    <span className="v1-num">{axis.index}</span>
+                    <h2>{t(axis.title)}</h2>
+                    <p>{t(axis.body)}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <aside className="v1-margin" aria-label={t(ui.credentials)}>
+              <Shot
+                shot={profile.portrait}
+                sizes="(max-width: 899px) 120px, 200px"
+                className="v1-portrait"
+              />
+              <p className="v1-label">{t(ui.credentials)}</p>
+              <ul className="v1-creds">
+                {credentials.map((item) => (
+                  <li key={item.es}>{t(item)}</li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </section>
 
         <section id="anterior" className="v1-section">

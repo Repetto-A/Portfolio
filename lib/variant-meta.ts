@@ -8,7 +8,7 @@ export function variantMetadata(id: VariantId): Metadata {
   const title = `${meta?.name.es ?? id} (${id})`
   return genMetadata({
     title,
-    description: `${profile.role.es}. ${profile.headline.es}. Variante de rediseño ${id}: ${meta?.idea.es ?? ""}`,
+    description: `${profile.name}, ${profile.role.es}. ${meta?.idea.es ?? ""}`,
     noindex: true,
   })
 }

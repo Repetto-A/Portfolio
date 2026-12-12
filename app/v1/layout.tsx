@@ -6,7 +6,7 @@ import "@/components/variants/v1.css"
 
 const serif = Newsreader({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: "400",
   variable: "--font-v1-serif",
   adjustFontFallback: false,
   display: "swap",

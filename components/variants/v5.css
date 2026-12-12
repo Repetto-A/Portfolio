@@ -68,37 +68,96 @@
   color: var(--fg);
 }
 .v5-hero {
-  padding: clamp(2.5rem, 7vw, 6rem) var(--pad) clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 3rem) var(--pad);
 }
 .v5 h1 {
+  font-size: clamp(2.25rem, 4.6vw, 5rem);
   font-weight: 500;
-  font-size: clamp(2.1rem, 5.4vw, 4.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  max-width: 18ch;
-  margin-block: 1.25rem;
-  text-wrap: balance;
+  letter-spacing: -0.06em;
+  line-height: 1.06;
 }
-.v5-intro {
+.v5-hero p {
   color: var(--muted);
-  max-width: 34rem;
-  font-size: 1.0625rem;
+  margin-top: 0.4rem;
 }
-.v5-readout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 2.5rem;
-  border-top: 1px solid var(--rule);
-}
-.v5-readout div {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.v5-readout dd {
+.v5-hero .vx-actions {
+  margin: 0;
   font-family: var(--font-meta);
-  font-size: 1.125rem;
-  font-variant-numeric: tabular-nums;
+}
+.v5 .vx-actions a {
+  font-size: 0.875rem;
+}
+.v5-switch {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--pad);
+  border-block: 1px solid var(--rule);
+}
+.v5-switch span {
+  margin-right: 1.25rem;
+}
+.v5-switch button {
+  font-size: 0.95rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.v5-switch button:hover {
+  color: var(--fg);
+}
+.v5-switch button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+  background: var(--raise);
+}
+.v5-preview h2 {
+  font-weight: 500;
+  font-size: 2rem;
+  margin-top: 1.25rem;
+  letter-spacing: -0.035em;
+}
+.v5-preview p {
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 0.5rem 0;
+}
+.v5-item[data-active="true"] button {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.v5-item .v5-kicker {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .v5-hero {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+  }
+  .v5-hero .v5-portrait {
+    width: 64px;
+    height: 74px;
+  }
+  .v5-hero .vx-actions {
+    grid-column: 1/-1;
+  }
+  .v5-hero p {
+    font-size: 0.9rem;
+  }
+  .v5 h1 {
+    font-size: clamp(1.55rem, 7vw, 2.6rem);
+  }
+  .v5-switch span {
+    font-size: 0.65rem;
+    margin-right: auto;
+    max-width: 12ch;
+  }
+  .v5-switch button {
+    padding-inline: 0.6rem;
+  }
 }
 .v5-sec {
   display: flex;
@@ -126,12 +185,31 @@
   text-align: left;
   border-bottom: 1px solid var(--rule);
 }
+.v5-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding-right: var(--pad);
+}
+.v5-entry a {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  min-height: 44px;
+  font: 0.75rem var(--font-meta);
+  color: var(--muted);
+}
+.v5-entry a:hover {
+  color: var(--accent);
+}
 button.v5-row {
-  grid-template-columns: 2.5rem 1fr auto 1rem;
+  grid-template-columns: 2.5rem 1fr 1rem;
+  border-bottom: 0;
   min-height: 64px;
 }
 button.v5-row:hover,
-.v5-item[data-active="true"] > h3 > button {
+.v5-item[data-active="true"] > .v5-entry {
   background: var(--raise);
 }
 button.v5-row:active {
@@ -168,7 +246,7 @@ button.v5-row:hover .v5-name {
 .v5-row-static h3 .vx-ext {
   font: inherit;
   letter-spacing: inherit;
-  min-height: 0;
+  min-height: 44px;
   color: inherit;
 }
 .v5-sign {
@@ -317,9 +395,20 @@ button.v5-row:hover .v5-name {
     grid-column: 2;
     grid-row: 2;
   }
-  button.v5-row .v5-sign {
-    grid-column: 4;
-    grid-row: 1;
+  .v5-entry {
+    grid-template-columns: 1fr;
+  }
+  .v5-entry button {
+    grid-template-columns: 1.5rem 1fr 1rem;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+  .v5-entry a {
+    justify-self: start;
+    margin-left: calc(var(--pad) + 2.25rem);
+  }
+  .v5-sec {
+    padding-top: 1.5rem;
   }
   .v5-table thead {
     display: none;
@@ -344,9 +433,6 @@ button.v5-row:hover .v5-name {
   }
 }
 @media (min-width: 700px) {
-  .v5-readout {
-    grid-template-columns: repeat(4, 1fr);
-  }
   .v5-case {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -379,10 +465,10 @@ button.v5-row:hover .v5-name {
     order: 2;
   }
 }
-@media (min-width: 1100px) and (hover: hover) {
+@media (min-width: 1000px) and (hover: hover) {
   .v5-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 26rem;
+    grid-template-columns: minmax(0, 1fr) min(40vw, 42rem);
   }
   .v5-index {
     border-right: 1px solid var(--rule);
@@ -403,17 +489,6 @@ button.v5-row:hover .v5-name {
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
-  }
-  .v5-preview-meta {
-    margin-top: 1rem;
-  }
-  .v5-preview-meta div {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.75rem;
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.875rem;
   }
 }
 @keyframes v5-fade {

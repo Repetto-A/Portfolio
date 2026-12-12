@@ -1,81 +1,114 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { variantsMeta, type L } from "@/content/curated"
+import { profile, variantsMeta, type L } from "@/content/curated"
 import { LangToggle, ThemeToggle, VariantShell, useV } from "./shared"
 
 const copy = {
-  title: { es: "Seis variantes, el mismo contenido", en: "Six variants, the same content" },
+  title: { es: "Seis formas de presentar mi trabajo", en: "Six ways to present my work" },
   intro: {
-    es: "Cambian la estética, el layout, la tipografía y el movimiento. Los hechos son los mismos en las seis. Abrí cada una, probá claro y oscuro, y elegí cuál seguir puliendo.",
-    en: "Look, layout, type and motion change. The facts are the same in all six. Open each one, try light and dark, and pick which to keep polishing.",
+    es: "Para gerencia, empezá por la fábrica. Si buscás perfil técnico, mirá bajo el capó. Para evaluar las dos cosas, abrí el índice de pruebas.",
+    en: "For a business case, start with the factory. For engineering, look under the hood. To see both, open the index of proof.",
   },
-  open: { es: "Abrir", en: "Open" },
-  default: { es: "Tema por defecto", en: "Default theme" },
+  business: { es: "Gerencia", en: "Management" },
+  engineering: { es: "Recruiter tech", en: "Tech recruiter" },
+  both: { es: "Ambos perfiles", en: "Both audiences" },
+  all: { es: "Todas", en: "All" },
+  default: { es: "Original", en: "Default" },
   light: { es: "Claro", en: "Light" },
   dark: { es: "Oscuro", en: "Dark" },
   system: { es: "Sistema", en: "System" },
-  shot: { es: "Captura de", en: "Screenshot of" },
-  home: { es: "Volver al sitio actual", en: "Back to the current site" },
+  audience: { es: "Audiencia", en: "Audience" },
+  size: { es: "Ancho de captura", en: "Screenshot width" },
+  theme: { es: "Tema de captura", en: "Screenshot theme" },
+  enlarge: { es: "Ampliar captura", en: "Enlarge screenshot" },
 } satisfies Record<string, L>
 
-const widths = [1440, 768, 390] as const
-const themes = ["light", "dark"] as const
-
 function Body() {
-  const { t } = useV()
+  const { t, theme } = useV()
+  const [filter, setFilter] = useState<"all" | "business" | "engineering">("all")
+  const [mode, setMode] = useState<"default" | "light" | "dark">("default")
+  const [width, setWidth] = useState(1440)
   return (
     <>
       <header className="ix-header">
-        <Link href="/" className="ix-home">
-          {t(copy.home)}
-        </Link>
+        <Link href="/">← {profile.name}</Link>
         <div className="vx-header-ctls">
           <LangToggle />
           <ThemeToggle />
         </div>
       </header>
-      <main id="contenido" className="ix-main">
+      <main id="contenido">
         <h1>{t(copy.title)}</h1>
         <p className="ix-intro">{t(copy.intro)}</p>
-        <ol className="ix-list">
-          {variantsMeta.map((variant) => (
-            <li key={variant.id} className="ix-item">
-              <div className="ix-head">
-                <p className="ix-id">/{variant.id}</p>
-                <h2>{t(variant.name)}</h2>
-                <p className="ix-idea">{t(variant.idea)}</p>
-                <p className="ix-meta">
-                  {t(copy.default)}: {t(copy[variant.defaultTheme])}
-                </p>
-                <Link href={`/${variant.id}`} className="ix-open">
-                  {t(copy.open)} /{variant.id}
-                  <span aria-hidden="true"> →</span>
-                </Link>
-              </div>
-              <ul className="ix-shots">
-                {themes.map((theme) =>
-                  widths.map((width) => (
-                    <li key={`${theme}-${width}`} data-w={width}>
-                      <a href={`/variants/shots/${variant.id}-${width}-${theme}.jpg`}>
-                        <Image
-                          src={`/variants/shots/${variant.id}-${width}-${theme}.jpg`}
-                          alt={`${t(copy.shot)} ${t(variant.name)}, ${width} px, ${t(copy[theme]).toLowerCase()}`}
-                          width={width === 390 ? 390 : width === 768 ? 512 : 720}
-                          height={width === 390 ? 844 : width === 768 ? 683 : 450}
-                          sizes={width === 1440 ? "(max-width: 899px) 60vw, 28vw" : "20vw"}
-                        />
-                        <span className="ix-cap">
-                          {width} · {t(copy[theme])}
-                        </span>
-                      </a>
-                    </li>
-                  ))
-                )}
-              </ul>
-            </li>
-          ))}
+        <div className="ix-bar">
+          <div role="group" aria-label={t(copy.audience)}>
+            {(["all", "business", "engineering"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
+              >
+                {t(copy[key])}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label={t(copy.size)}>
+            {[1440, 768, 390].map((w) => (
+              <button key={w} type="button" aria-pressed={w === width} onClick={() => setWidth(w)}>
+                {w} px
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label={t(copy.theme)}>
+            {(["default", "light", "dark"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={mode === key}
+                onClick={() => setMode(key)}
+              >
+                {t(copy[key])}
+              </button>
+            ))}
+          </div>
+        </div>
+        <ol className="ix-gallery" data-width={width}>
+          {variantsMeta
+            .filter((v) => filter === "all" || v.audience === "both" || filter === v.audience)
+            .map((v) => {
+              const original = v.defaultTheme === "system" ? theme : v.defaultTheme
+              const shotTheme = mode === "default" ? original : mode
+              const src = `/variants/shots/${v.id}-${width}-${shotTheme}.jpg`
+              return (
+                <li key={v.id}>
+                  <a href={`/${v.id}`} className="ix-open">
+                    <Image
+                      alt={`${t(v.name)}, ${width} px, ${t(copy[shotTheme])}`}
+                      src={src}
+                      width={width}
+                      height={width === 1440 ? 900 : width === 768 ? 1024 : 844}
+                      sizes="(max-width: 759px) 95vw, 48vw"
+                    />
+                    <div className="ix-name">
+                      <span>{v.id}</span>
+                      <h2>{t(v.name)}</h2>
+                      <span aria-hidden="true">↗</span>
+                    </div>
+                  </a>
+                  <p>{t(v.idea)}</p>
+                  <div className="ix-meta">
+                    <span>
+                      {t(copy[v.audience])} / {t(copy[v.defaultTheme])}
+                    </span>
+                    <a href={src}>{t(copy.enlarge)} ↗</a>
+                  </div>
+                </li>
+              )
+            })}
         </ol>
       </main>
     </>

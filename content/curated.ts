@@ -26,6 +26,7 @@ export interface FeaturedProject {
   index: string
   name: string
   kicker: L
+  outcome: L
   summary: L
   context: L
   built: L
@@ -81,14 +82,6 @@ export const profile = {
   name: "Alejandro Repetto",
   role: { es: "Software Engineer enfocado en IA", en: "Software Engineer focused on AI" } as L,
   location: "Rosario, Argentina",
-  headline: {
-    es: "Ayudo a empresas y builders a pasar de hablar de IA a ejecutarla",
-    en: "I help companies and builders go from talking about AI to executing it",
-  } as L,
-  intro: {
-    es: "Software Engineer enfocado en IA, desde Rosario. Construyo productos, doy clases y conecto comunidades tech. Acá están las pruebas.",
-    en: "Software Engineer focused on AI, based in Rosario. I build products, teach and connect tech communities. The proof is below.",
-  } as L,
   email: "contact@repetto-a.com",
   links: [
     { label: "GitHub", href: "https://github.com/Repetto-A" },
@@ -193,9 +186,13 @@ export const featured: FeaturedProject[] = [
     index: "01",
     name: "NEXA",
     kicker: { es: "La red de comunidades", en: "The network of communities" },
+    outcome: {
+      es: "Fundé la red que conecta a más de 300.000 builders en LATAM.",
+      en: "I founded a network connecting over 300,000 builders across Latin America.",
+    },
     summary: {
-      es: "Red que conecta comunidades tech de Argentina y la región para centralizar eventos, visibilizar talento y generar sinergia entre ecosistemas.",
-      en: "Network connecting tech communities across Argentina and the region to centralize events, surface talent and create synergy between ecosystems.",
+      es: "Fundé NEXA para que cualquiera pueda encontrar las comunidades y los eventos tech de su ciudad en una sola agenda.",
+      en: "I founded NEXA so anyone can find local tech communities and events in one place.",
     },
     context: {
       es: "Las comunidades tech en Argentina crecen aisladas. Cada una organiza eventos, suma miembros y construye su espacio, pero rara vez se cruzan. Eso limita el alcance de todas.",
@@ -206,8 +203,8 @@ export const featured: FeaturedProject[] = [
       en: "I built NEXA so they stop growing alone: public community profiles, a shared event calendar synced from Luma, alerts by location and format, an organizer dashboard and an MCP server that exposes discovery as tools.",
     },
     proof: {
-      es: "Lo publiqué en un tweet y se viralizó en horas. Hoy la red conecta más de 50 comunidades tech y más de 300.000 builders en LATAM.",
-      en: "I posted it in a tweet and it went viral within hours. Today the network connects over 50 tech communities and over 300,000 builders in LATAM.",
+      es: "Hoy la red conecta más de 50 comunidades tech y más de 300.000 builders en LATAM.",
+      en: "Today the network connects over 50 tech communities and over 300,000 builders in LATAM.",
     },
     facts: [
       { label: { es: "Rol", en: "Role" }, value: { es: "Founder", en: "Founder" } },
@@ -250,6 +247,10 @@ export const featured: FeaturedProject[] = [
     id: "somos-huella",
     index: "02",
     name: "Somos Huella",
+    outcome: {
+      es: "Búsqueda por rostro en producción, con verificación humana.",
+      en: "Face search in production, with human verification.",
+    },
     kicker: {
       es: "Reconocimiento facial para reencuentros",
       en: "Face recognition for family reunions",
@@ -321,6 +322,10 @@ export const featured: FeaturedProject[] = [
     id: "farmhero",
     index: "03",
     name: "FarmHero",
+    outcome: {
+      es: "Simulador con datos satelitales. Ganador regional en NASA Space Apps.",
+      en: "Satellite data simulator. Regional winner at NASA Space Apps.",
+    },
     kicker: { es: "NASA Space Apps Challenge", en: "NASA Space Apps Challenge" },
     summary: {
       es: "Simulador educativo que usa datos satelitales de NASA y CONAE para enseñar agricultura sostenible.",
@@ -385,6 +390,10 @@ export const featured: FeaturedProject[] = [
     id: "consentinel",
     index: "04",
     name: "ConSentinel",
+    outcome: {
+      es: "Permisos para pagos con IA. Favorito del jurado en Platanus Hack.",
+      en: "Permissions for AI payments. Judges’ favorite at Platanus Hack.",
+    },
     kicker: { es: "Platanus Hack 2026", en: "Platanus Hack 2026" },
     summary: {
       es: "Permisos para agentes de IA que mueven dinero: un kernel que se interpone entre el agente y los fondos del usuario.",
@@ -440,7 +449,11 @@ export const featured: FeaturedProject[] = [
     id: "agromaq",
     index: "05",
     name: "Agromaq / Cotibot",
-    kicker: { es: "Cliente real", en: "Real client" },
+    outcome: {
+      es: "Reuní cotizaciones, pedidos y stock de una fábrica en un solo sistema.",
+      en: "I brought a factory’s quotes, orders and inventory into one system.",
+    },
+    kicker: { es: "Gestión industrial", en: "Manufacturing operations" },
     summary: {
       es: "Sistema de cotización y gestión para una fábrica familiar de maquinaria agrícola de cerca de 40 años.",
       en: "Quoting and management system for a family-owned agricultural machinery factory that is close to 40 years old.",
@@ -454,8 +467,8 @@ export const featured: FeaturedProject[] = [
       en: "From the panel you build quotes and order notes with catalog, options, discounts, payment terms, exchange rate and customer lookup by CUIT against AFIP. The system also covers CRM, suppliers, purchasing and stock.",
     },
     proof: {
-      es: "Es trabajo real con cliente real. Facturación electrónica ARCA, en homologación.",
-      en: "It is real work for a real client. ARCA electronic invoicing, in homologation.",
+      es: "El cotizador está en producción. Facturación electrónica ARCA, en homologación.",
+      en: "The quoting tool is in production. ARCA electronic invoicing is undergoing certification.",
     },
     facts: [
       {
@@ -507,6 +520,10 @@ export const featured: FeaturedProject[] = [
     id: "roxium",
     index: "06",
     name: "Roxium DAO Ops",
+    outcome: {
+      es: "Seguimiento de propuestas y tareas con un resumen diario por IA.",
+      en: "Proposal and task tracking with a daily AI summary.",
+    },
     kicker: { es: "ETH Argentina 2025", en: "ETH Argentina 2025" },
     summary: {
       es: "Operaciones para DAOs: transparencia y visibilidad sobre el estado de proposals y tasks.",
@@ -772,7 +789,7 @@ export const ui = {
   caseStudy: { es: "Caso de estudio", en: "Case study" },
   context: { es: "Contexto", en: "Context" },
   built: { es: "Qué construí", en: "What I built" },
-  proof: { es: "Prueba", en: "Proof" },
+  proof: { es: "Resultado", en: "Outcome" },
   stack: { es: "Stack", en: "Stack" },
   visit: { es: "Ver en vivo", en: "View live" },
   repo: { es: "Repositorio", en: "Repository" },
@@ -789,8 +806,8 @@ export const ui = {
   about: { es: "Quién", en: "About" },
   contact: { es: "Contacto", en: "Contact" },
   contactLine: {
-    es: "Si querés ejecutar con IA, escribime.",
-    en: "If you want to execute with AI, write to me.",
+    es: "Contame qué querés resolver y con quién voy a trabajar.",
+    en: "Tell me what you want to solve and who I’d work with.",
   },
   write: { es: "Escribime", en: "Write to me" },
   event: { es: "Evento", en: "Event" },
@@ -800,7 +817,12 @@ export const ui = {
   status: { es: "Estado", en: "Status" },
   menu: { es: "Menú", en: "Menu" },
   close: { es: "Cerrar", en: "Close" },
-  allVariants: { es: "Todas las variantes", en: "All variants" },
+  allVariants: { es: "Variantes", en: "Variants" },
+  conversation: { es: "Hablemos", en: "Get in touch" },
+  code: { es: "Ver código", en: "View code" },
+  readCase: { es: "Leer el caso", en: "Read the case" },
+  engineering: { es: "Ingeniería", en: "Engineering" },
+  business: { es: "Negocio", en: "Business" },
   themeLight: { es: "Cambiar a tema claro", en: "Switch to light theme" },
   themeDark: { es: "Cambiar a tema oscuro", en: "Switch to dark theme" },
   langSwitch: { es: "Switch to English", en: "Cambiar a español" },
@@ -814,55 +836,61 @@ export const ui = {
 export const variantsMeta = [
   {
     id: "v1",
-    name: { es: "Cuaderno editorial", en: "Editorial notebook" },
+    name: { es: "La fábrica", en: "The factory" },
+    audience: "business",
     idea: {
-      es: "Serif sobre papel cálido, columnas angostas y notas al margen.",
-      en: "Serif on warm paper, narrow columns and margin notes.",
+      es: "Cómo pasé de planillas sueltas a un sistema de cotización para Agromaq.",
+      en: "How I turned scattered spreadsheets into a quoting system for Agromaq.",
     },
     defaultTheme: "light",
   },
   {
     id: "v2",
-    name: { es: "Swiss grid", en: "Swiss grid" },
+    name: { es: "Bajo el capó", en: "Under the hood" },
+    audience: "engineering",
     idea: {
-      es: "Grilla de 12 columnas, una sola sans, hairlines y un acento.",
-      en: "12-column grid, a single sans, hairlines and one accent.",
+      es: "Una decisión de arquitectura, los componentes y el código que la implementa.",
+      en: "An architecture decision, the components and the code behind it.",
     },
     defaultTheme: "dark",
   },
   {
     id: "v3",
-    name: { es: "Soft", en: "Soft" },
+    name: { es: "Fundador y docente", en: "Founder and educator" },
+    audience: "both",
     idea: {
-      es: "Aire, radios generosos y las fotos reales como protagonistas.",
-      en: "Air, generous radii and the real photos up front.",
+      es: "La iniciativa de fundar NEXA y la experiencia de formar equipos en IA.",
+      en: "The initiative to start NEXA and the experience of training teams in AI.",
     },
     defaultTheme: "light",
   },
   {
     id: "v4",
-    name: { es: "Blanco y negro duro", en: "Hard black and white" },
+    name: { es: "Contra reloj", en: "Against the clock" },
+    audience: "engineering",
     idea: {
-      es: "Tipografía enorme, contraste máximo, bordes de 1px.",
-      en: "Huge type, maximum contrast, 1px borders.",
+      es: "Qué construí en una hackathon, cuánto tardé y cómo lo evaluaron.",
+      en: "What I built at a hackathon, how long it took and what the judges thought.",
     },
     defaultTheme: "system",
   },
   {
     id: "v5",
     name: { es: "Índice de pruebas", en: "Index of proof" },
+    audience: "both",
     idea: {
-      es: "Tabla de contenidos numerada con preview al pasar el mouse.",
-      en: "Numbered table of contents with a preview on hover.",
+      es: "Los mismos seis proyectos, leídos por resultado de negocio o por stack técnico.",
+      en: "The same six projects, viewed by business outcome or technical stack.",
     },
     defaultTheme: "dark",
   },
   {
     id: "v6",
-    name: { es: "Capítulos", en: "Chapters" },
+    name: { es: "Dónde poner el límite", en: "Where to draw the line" },
+    audience: "business",
     idea: {
-      es: "Scroll narrativo en tres capítulos: tecnología, deporte, país.",
-      en: "Narrative scroll in three chapters: technology, sport, country.",
+      es: "Qué puede decidir un agente que mueve dinero y cuándo tiene que intervenir una persona.",
+      en: "What an agent handling money can decide and when a human needs to step in.",
     },
     defaultTheme: "light",
   },

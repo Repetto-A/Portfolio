@@ -1,4 +1,4 @@
-// Runs axe (WCAG 2.1 A/AA) on every variant, in both themes and locales.
+// Runs axe (WCAG 2.1 A/AA) on every variant, in both themes.
 // Usage: pnpm build && pnpm start, then: node scripts/variant-axe.mjs [baseUrl]
 import { chromium } from "@playwright/test"
 import { AxeBuilder } from "@axe-core/playwright"

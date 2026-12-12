@@ -1,9 +1,6 @@
 "use client"
 
-import { useRef, type ReactNode } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { useGSAP } from "@gsap/react"
+import { useEffect, useRef, type ReactNode } from "react"
 import {
   awards,
   axes,
@@ -18,8 +15,6 @@ import {
   type CompactProject,
 } from "@/content/curated"
 import { Ext, Shot, StatusTag, VHeader, VariantShell, useV, type NavItem } from "./shared"
-
-gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const roman = ["I", "II", "III"]
 
@@ -73,50 +68,22 @@ function Body() {
   const { t } = useV()
   const scope = useRef<HTMLDivElement>(null)
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.to(".v6-progress", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
-        })
-        gsap.utils.toArray<HTMLElement>(".v6-ch").forEach((chapter) => {
-          const numeral = chapter.querySelector(".v6-numeral")
-          gsap.fromTo(
-            numeral,
-            { yPercent: 18 },
-            {
-              yPercent: -28,
-              ease: "none",
-              scrollTrigger: {
-                trigger: chapter.querySelector(".v6-opener"),
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          )
-        })
-        gsap.set(".v6-rise", { opacity: 0, y: 28 })
-        ScrollTrigger.batch(".v6-rise", {
-          start: "top 96%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              opacity: 1,
-              y: 0,
-              duration: 0.7,
-              ease: "power3.out",
-              stagger: 0.08,
-              overwrite: true,
-            }),
-        })
-      })
-    },
-    { scope }
-  )
+  useEffect(() => {
+    let disposed = false
+    let cleanup: (() => void) | undefined
+    async function start() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      const { animateChapters } = await import("./chapter-motion")
+      if (!disposed && scope.current) cleanup = animateChapters(scope.current)
+    }
+    if (window.scrollY) void start()
+    else window.addEventListener("scroll", start, { passive: true, once: true })
+    return () => {
+      disposed = true
+      window.removeEventListener("scroll", start)
+      cleanup?.()
+    }
+  }, [])
 
   return (
     <div ref={scope}>
@@ -127,30 +94,39 @@ function Body() {
           <p className="v6-label">
             {t(profile.role)} · {profile.location}
           </p>
-          <h1>{t(profile.headline)}</h1>
-          <div className="v6-intro-row">
-            <Shot
-              shot={profile.portrait}
-              sizes="(max-width: 899px) 40vw, 220px"
-              priority
-              className="v6-portrait"
-            />
-            <div>
-              <p className="v6-lead">{t(profile.intro)}</p>
-              <ol className="v6-toc">
-                {axes.map((axis, i) => (
-                  <li key={axis.id}>
-                    <a href={`#capitulo-${i + 1}`}>
-                      <span className="v6-label">{roman[i]}</span>
-                      {t(axis.title)}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
+          <h1>
+            {t({ es: "Cuándo le dejarías mover", en: "When would you let an AI agent" })}{" "}
+            <em>{t({ es: "tu plata", en: "move your money" })}</em>
+            {t({ es: " a una IA?", en: "?" })}
+          </h1>
+          <p className="v6-lead">
+            {t({
+              es: "En ConSentinel construí un motor que evalúa cada pago. Si el riesgo lo exige, el agente tiene que pedirte autorización biométrica.",
+              en: "For ConSentinel, I built an engine that evaluates every payment. When the risk warrants it, the agent must ask for biometric approval.",
+            })}
+          </p>
+          <div className="vx-actions">
+            <a href="#consentinel">{t({ es: "Cómo funciona", en: "How it works" })} ↓</a>
+            <a href={`mailto:${profile.email}`}>{t(ui.conversation)} ↗</a>
           </div>
         </section>
-
+        <figure className="v6-scene">
+          <Shot shot={profile.stage} sizes="(max-width: 699px) 100vw, 90vw" priority />
+          <figcaption className="v6-label">
+            <span>ConSentinel / Platanus Hack 2026</span>
+            <span>{t(featured[3].facts[0].value)}</span>
+          </figcaption>
+        </figure>
+        <ol className="v6-toc">
+          {axes.map((axis, i) => (
+            <li key={axis.id}>
+              <a href={`#capitulo-${i + 1}`}>
+                <span className="v6-label">{roman[i]}</span>
+                {t(axis.title)} ↓
+              </a>
+            </li>
+          ))}
+        </ol>
         <Chapter axis={axes[0]} n={1}>
           <div id="proyectos" className="v6-inner">
             <h3 className="v6-sub">{t(ui.featured)}</h3>
@@ -220,7 +196,7 @@ function Body() {
         <Chapter axis={axes[1]} n={2}>
           <div id="premios" className="v6-inner">
             <figure className="v6-wide v6-rise">
-              <Shot shot={profile.stage} sizes="(max-width: 1200px) 100vw, 1150px" />
+              <Shot shot={profile.pitch} sizes="(max-width: 750px) 100vw, 750px" />
             </figure>
             <h3 className="v6-sub">{t(ui.awards)}</h3>
             <table className="v6-table">

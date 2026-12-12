@@ -50,59 +50,51 @@ function Body() {
       <VHeader brand={<span>{profile.name}</span>} />
       <main id="contenido" ref={ref}>
         <section className="v3-hero">
-          <div className="v3-hero-text">
+          <div>
             <p className="v3-pill">
               {t(profile.role)} · {profile.location}
             </p>
-            <h1>{t(profile.headline)}</h1>
-            <p className="v3-lead">{t(profile.intro)}</p>
+            <h1>
+              {t({ es: "Soy Alejandro.", en: "I’m Alejandro." })}{" "}
+              <span>{t({ es: "Fundé NEXA.", en: "I started NEXA." })}</span>
+            </h1>
+            <p className="v3-lead">
+              {t({
+                es: "Cada comunidad tech tenía su propio calendario. Armé una agenda compartida. Hoy NEXA conecta a más de 50 comunidades y más de 300.000 builders en LATAM.",
+                en: "Each tech community had its own calendar. I built a shared one. Today NEXA connects over 50 communities and over 300,000 builders across Latin America.",
+              })}
+            </p>
             <p className="v3-actions">
-              <a className="v3-btn" href="#proyectos">
-                {t(ui.featured)}
+              <a className="v3-btn" href="#nexa">
+                {t({ es: "Conocé NEXA", en: "Explore NEXA" })} ↓
               </a>
               <a className="v3-btn v3-btn-ghost" href={`mailto:${profile.email}`}>
-                {t(ui.write)}
+                {t(ui.conversation)} ↗
               </a>
             </p>
           </div>
-          <Shot
-            shot={profile.portrait}
-            sizes="(max-width: 899px) 60vw, 360px"
-            priority
-            className="v3-portrait"
-          />
-        </section>
-
-        <figure className="v3-stage">
-          <Shot shot={profile.stage} sizes="(max-width: 1240px) 100vw, 1200px" />
-        </figure>
-
-        <section className="v3-section" aria-labelledby="v3-axes">
-          <h2 id="v3-axes" className="v3-eyebrow">
-            {t(ui.axes)}
-          </h2>
-          <ol className="v3-three">
-            {axes.map((axis) => (
-              <li key={axis.id} className="v3-card" data-reveal="">
-                <span className="v3-num">{axis.index}</span>
-                <h3>{t(axis.title)}</h3>
-                <p>{t(axis.body)}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="v3-creds-wrap" data-reveal="">
-            <Shot shot={profile.team} sizes="(max-width: 899px) 100vw, 380px" className="v3-team" />
-            <div>
-              <h2 className="v3-eyebrow">{t(ui.credentials)}</h2>
-              <ul className="v3-creds">
-                {credentials.map((item) => (
-                  <li key={item.es}>{t(item)}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="v3-album">
+            <Shot
+              shot={profile.portrait}
+              sizes="(max-width: 899px) 64vw, 410px"
+              priority
+              className="v3-portrait"
+            />
+            <a href="#farmhero">
+              <Shot shot={profile.team} sizes="(max-width: 899px) 30vw, 175px" />
+              NASA Space Apps ↘
+            </a>
           </div>
         </section>
-
+        <div className="v3-work">
+          {community.map((item) => (
+            <a key={item.id} href={item.url || "#comunidad"}>
+              <span>{t(item.role)} ↗</span>
+              <strong>{item.name}</strong>
+              {t(item.body)}
+            </a>
+          ))}
+        </div>
         <section id="proyectos" className="v3-section" aria-labelledby="v3-projects">
           <h2 id="v3-projects" className="v3-h2">
             {t(ui.featured)}
@@ -217,6 +209,40 @@ function Body() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <figure className="v3-stage">
+          <Shot shot={profile.stage} sizes="(max-width: 1240px) 100vw, 1200px" />
+        </figure>
+
+        <section className="v3-section" aria-labelledby="v3-axes">
+          <h2 id="v3-axes" className="v3-eyebrow">
+            {t(ui.axes)}
+          </h2>
+          <ol className="v3-three">
+            {axes.map((axis) => (
+              <li key={axis.id} className="v3-card" data-reveal="">
+                <span className="v3-num">{axis.index}</span>
+                <h3>{t(axis.title)}</h3>
+                <p>{t(axis.body)}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="v3-creds-wrap" data-reveal="">
+            <Shot
+              shot={profile.pitch}
+              sizes="(max-width: 899px) 100vw, 380px"
+              className="v3-team"
+            />
+            <div>
+              <h2 className="v3-eyebrow">{t(ui.credentials)}</h2>
+              <ul className="v3-creds">
+                {credentials.map((item) => (
+                  <li key={item.es}>{t(item)}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section id="anterior" className="v3-section" aria-labelledby="v3-earlier">

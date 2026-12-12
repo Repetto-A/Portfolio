@@ -11,7 +11,6 @@ import {
   featured,
   profile,
   prototypes,
-  statusLabel,
   ui,
   type CompactProject,
 } from "@/content/curated"
@@ -44,7 +43,7 @@ function CompactRows({ items, start }: { items: CompactProject[]; start: number 
 function Body() {
   const { t } = useV()
   const [active, setActive] = useState(featured[0].id)
-  const [open, setOpen] = useState<string[]>([featured[0].id])
+  const [open, setOpen] = useState<string[]>([])
   const current = featured.find((project) => project.id === active) ?? featured[0]
 
   const toggle = (id: string) =>
@@ -56,44 +55,34 @@ function Body() {
     proto: featured.length + community.length + awards.length + 1,
     earlier: featured.length + community.length + awards.length + prototypes.length + 1,
   }
-  const total = n.earlier + earlier.length - 1
+  const [technical, setTechnical] = useState(false)
 
   return (
     <>
       <VHeader brand={<span>repetto-a / {t(ui.index).toLowerCase()}</span>} />
       <main id="contenido">
         <section className="v5-hero">
-          <p className="v5-meta">
-            {t(profile.role)} · {profile.location}
-          </p>
-          <h1>{t(profile.headline)}</h1>
-          <p className="v5-intro">{t(profile.intro)}</p>
-          <dl className="v5-readout">
-            <div>
-              <dt>{t(ui.featured)}</dt>
-              <dd>01 → {pad(featured.length)}</dd>
-            </div>
-            <div>
-              <dt>{t(ui.navCommunity)}</dt>
-              <dd>
-                {pad(n.community)} → {pad(n.awards - 1)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t(ui.navAwards)}</dt>
-              <dd>
-                {pad(n.awards)} → {pad(n.proto - 1)}
-              </dd>
-            </div>
-            <div>
-              <dt>{t(ui.navEarlier)}</dt>
-              <dd>
-                {pad(n.proto)} → {pad(total)}
-              </dd>
-            </div>
-          </dl>
+          <Shot shot={profile.portrait} sizes="96px" className="v5-portrait" priority />
+          <div>
+            <h1>{profile.name}</h1>
+            <p>
+              {t(profile.role)} · {profile.location}
+            </p>
+          </div>
+          <div className="vx-actions">
+            <a href={`mailto:${profile.email}`}>{t(ui.conversation)} ↗</a>
+            <a href={profile.links[0].href}>GitHub ↗</a>
+          </div>
         </section>
-
+        <div className="v5-switch">
+          <span className="v5-meta">{t({ es: "Enfoque", en: "View" })}</span>
+          <button type="button" aria-pressed={!technical} onClick={() => setTechnical(false)}>
+            {t(ui.business)}
+          </button>
+          <button type="button" aria-pressed={technical} onClick={() => setTechnical(true)}>
+            {t(ui.engineering)}
+          </button>
+        </div>
         <div className="v5-layout">
           <div className="v5-index">
             <section id="proyectos" aria-labelledby="v5-projects">
@@ -104,6 +93,7 @@ function Body() {
               <ol className="v5-rows">
                 {featured.map((project) => {
                   const isOpen = open.includes(project.id)
+                  const showCode = technical && project.repo
                   return (
                     <li
                       key={project.id}
@@ -113,26 +103,38 @@ function Body() {
                       onMouseEnter={() => setActive(project.id)}
                       onFocus={() => setActive(project.id)}
                     >
-                      <h3>
-                        <button
-                          type="button"
-                          className="v5-row"
-                          aria-expanded={isOpen}
-                          aria-controls={`v5-panel-${project.id}`}
-                          onClick={() => toggle(project.id)}
+                      <div className="v5-entry">
+                        <h3>
+                          <button
+                            type="button"
+                            className="v5-row"
+                            aria-expanded={isOpen}
+                            aria-controls={`v5-panel-${project.id}`}
+                            onClick={() => toggle(project.id)}
+                          >
+                            <span className="v5-n">{project.index}</span>
+                            <span className="v5-row-main">
+                              <span className="v5-name">{project.name}</span>
+                              <span className="v5-kicker">
+                                {technical ? project.stack.join(" · ") : t(project.outcome)}
+                              </span>
+                            </span>
+                            <span className="v5-sign" aria-hidden="true">
+                              {isOpen ? "−" : "+"}
+                            </span>
+                          </button>
+                        </h3>
+                        <a
+                          href={showCode || project.url}
+                          aria-label={`${showCode ? t(ui.code) : t(ui.visit)}: ${project.name}`}
                         >
-                          <span className="v5-n">{project.index}</span>
-                          <span className="v5-row-main">
-                            <span className="v5-name">{project.name}</span>
-                            <span className="v5-kicker">{t(project.kicker)}</span>
-                          </span>
-                          <span className="v5-meta">{t(statusLabel[project.status])}</span>
-                          <span className="v5-sign" aria-hidden="true">
-                            {isOpen ? "−" : "+"}
-                          </span>
-                        </button>
-                      </h3>
+                          {showCode ? "GitHub" : t(ui.visit)} ↗
+                        </a>
+                      </div>
                       <div id={`v5-panel-${project.id}`} className="v5-panel" hidden={!isOpen}>
+                        <p className="v5-meta">
+                          {t(project.kicker)} · <StatusTag status={project.status} />
+                        </p>
                         <p className="v5-sum">{t(project.summary)}</p>
                         <div className="v5-case">
                           <div>
@@ -278,36 +280,22 @@ function Body() {
             </section>
           </div>
 
-          <aside className="v5-preview" aria-hidden="true">
+          <aside className="v5-preview">
             <div className="v5-preview-frame" key={current.id}>
               <Image
                 src={current.shots[0].src}
                 width={current.shots[0].width}
                 height={current.shots[0].height}
-                alt=""
+                alt={t(current.shots[0].alt)}
                 sizes="420px"
               />
             </div>
-            <dl className="v5-preview-meta">
-              <div>
-                <dt>N.</dt>
-                <dd>{current.index}</dd>
-              </div>
-              <div>
-                <dt>{t(ui.project)}</dt>
-                <dd>{current.name}</dd>
-              </div>
-              <div>
-                <dt>{t(ui.status)}</dt>
-                <dd>{t(statusLabel[current.status])}</dd>
-              </div>
-              {current.facts.slice(0, 3).map((fact) => (
-                <div key={fact.label.es}>
-                  <dt>{t(fact.label)}</dt>
-                  <dd>{t(fact.value)}</dd>
-                </div>
-              ))}
-            </dl>
+            <h2>{current.name}</h2>
+            <p>{t(technical ? current.built : current.proof)}</p>
+            <div className="v5-links">
+              <Ext href={current.url}>{t(ui.visit)}</Ext>
+              {current.repo && <Ext href={current.repo}>{t(ui.code)}</Ext>}
+            </div>
           </aside>
         </div>
 
@@ -330,9 +318,7 @@ function Body() {
       </main>
       <footer className="v5-footer v5-meta">
         <p>{profile.name}</p>
-        <p>
-          {pad(total)} {t(ui.proof).toLowerCase()}
-        </p>
+        <p>{profile.location}</p>
       </footer>
     </>
   )

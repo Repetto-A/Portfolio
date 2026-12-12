@@ -7,7 +7,7 @@
   --accent: #a8401f;
   --focus: #a8401f;
   --pad: clamp(1.25rem, 5vw, 4rem);
-  --font-body: var(--font-v6-sans), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-v6-serif), Georgia, serif;
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -93,9 +93,6 @@
 .v6 .vx-nav a:active {
   color: var(--accent);
 }
-.v6-intro {
-  padding: clamp(3rem, 9vw, 7.5rem) var(--pad) clamp(3rem, 8vw, 6rem);
-}
 .v6 h1,
 .v6 h2,
 .v6-project h4,
@@ -105,30 +102,73 @@
   font-weight: 400;
   letter-spacing: -0.015em;
 }
+.v6-intro {
+  text-align: center;
+  padding: clamp(2.5rem, 4vw, 4rem) var(--pad) 2.5rem;
+}
 .v6 h1 {
-  font-size: clamp(2.9rem, 8.2vw, 7.5rem);
-  line-height: 0.98;
-  max-width: 14ch;
-  margin-block: 1.25rem clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(3.2rem, 7.4vw, 7.2rem);
+  line-height: 0.99;
+  max-width: 19ch;
+  margin: 1.3rem auto;
   text-wrap: balance;
 }
-.v6-intro-row {
-  display: grid;
-  gap: 2rem;
-}
-.v6-portrait {
-  width: min(40vw, 220px);
-  filter: grayscale(1);
+.v6 h1 em {
+  color: var(--accent);
 }
 .v6-lead {
-  font-size: 1.25rem;
-  line-height: 1.45;
-  max-width: 34rem;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  max-width: 60ch;
+  margin: auto;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.v6 .vx-actions {
+  justify-content: center;
+  margin-top: 1.3rem;
+}
+.v6-scene {
+  margin-inline: var(--pad);
+}
+.v6-scene img {
+  width: 100%;
+  object-fit: cover;
+  min-height: 260px;
+  object-position: 51% 60%;
+}
+.v6-scene figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.8rem;
 }
 .v6-toc {
-  margin-top: 2rem;
+  margin: 3rem var(--pad) 0;
+  display: grid;
   border-top: 1px solid var(--rule);
-  max-width: 34rem;
+}
+@media (min-width: 800px) {
+  .v6-toc {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .v6 .vx-actions {
+    gap: 1rem;
+  }
+  .v6 .vx-actions a {
+    font-size: 0.875rem;
+  }
+  .v6-scene {
+    margin: 0;
+  }
+  .v6-scene img {
+    min-height: 0;
+  }
+  .v6-scene figcaption {
+    padding-inline: var(--pad);
+    font-size: 0.625rem;
+  }
 }
 .v6-toc a {
   display: grid;
@@ -342,9 +382,6 @@
   font-size: 2rem;
   margin-top: 0.4rem;
 }
-.v6-community h4 .vx-ext {
-  min-height: 0;
-}
 .v6-creds-row {
   display: grid;
   gap: 2rem;
@@ -392,11 +429,6 @@
   }
 }
 @media (min-width: 700px) {
-  .v6-intro-row {
-    grid-template-columns: auto 1fr;
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: end;
-  }
   .v6-compact {
     grid-template-columns: 1fr 1fr;
   }

@@ -13,63 +13,15 @@ import {
 } from "@/content/curated"
 import { Ext, Shot, StatusTag, VHeader, VariantShell, useV } from "./shared"
 
+import { SystemStudy } from "./system-study"
+
 function Body() {
   const { t } = useV()
   return (
     <>
       <VHeader brand={<span>{profile.name}</span>} />
       <main id="contenido">
-        <section className="v2-grid v2-hero">
-          <p className="v2-tag v2-c1">00</p>
-          <h1>{t(profile.headline)}</h1>
-          <dl className="v2-meta">
-            <div>
-              <dt>{t(ui.about)}</dt>
-              <dd>{t(profile.role)}</dd>
-            </div>
-            <div>
-              <dt>Base</dt>
-              <dd>{profile.location}</dd>
-            </div>
-            <div>
-              <dt>{t(ui.contact)}</dt>
-              <dd>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              </dd>
-            </div>
-          </dl>
-          <p className="v2-intro">{t(profile.intro)}</p>
-        </section>
-
-        <section className="v2-grid v2-row" aria-labelledby="v2-axes">
-          <h2 id="v2-axes" className="v2-tag v2-c1">
-            {t(ui.axes)}
-          </h2>
-          <ol className="v2-axes">
-            {axes.map((axis) => (
-              <li key={axis.id}>
-                <span className="v2-idx">{axis.index}</span>
-                <h3>{t(axis.title)}</h3>
-                <p>{t(axis.body)}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="v2-grid v2-row" aria-labelledby="v2-creds">
-          <h2 id="v2-creds" className="v2-tag v2-c1">
-            {t(ui.credentials)}
-          </h2>
-          <ol className="v2-creds">
-            {credentials.map((item, i) => (
-              <li key={item.es}>
-                <span className="v2-idx">{String(i + 1).padStart(2, "0")}</span>
-                {t(item)}
-              </li>
-            ))}
-          </ol>
-        </section>
-
+        <SystemStudy />
         <section id="proyectos" aria-labelledby="v2-projects">
           <div className="v2-grid v2-row v2-title">
             <p className="v2-tag v2-c1">01</p>
@@ -190,6 +142,35 @@ function Body() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="v2-grid v2-row" aria-labelledby="v2-axes">
+          <h2 id="v2-axes" className="v2-tag v2-c1">
+            {t(ui.axes)}
+          </h2>
+          <ol className="v2-axes">
+            {axes.map((axis) => (
+              <li key={axis.id}>
+                <span className="v2-idx">{axis.index}</span>
+                <h3>{t(axis.title)}</h3>
+                <p>{t(axis.body)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="v2-grid v2-row" aria-labelledby="v2-creds">
+          <h2 id="v2-creds" className="v2-tag v2-c1">
+            {t(ui.credentials)}
+          </h2>
+          <ol className="v2-creds">
+            {credentials.map((item, i) => (
+              <li key={item.es}>
+                <span className="v2-idx">{String(i + 1).padStart(2, "0")}</span>
+                {t(item)}
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="anterior" className="v2-grid v2-row" aria-labelledby="v2-earlier">

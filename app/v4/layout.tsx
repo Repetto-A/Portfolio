@@ -6,7 +6,7 @@ import "@/components/variants/v4.css"
 
 const display = Archivo({
   subsets: ["latin"],
-  axes: ["wdth"],
+  weight: ["500", "800"],
   variable: "--font-v4-display",
   display: "swap",
 })

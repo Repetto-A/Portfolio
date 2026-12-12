@@ -1,14 +1,6 @@
 "use client"
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react"
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -60,15 +52,16 @@ export function VariantShell({
   className?: string
   children: ReactNode
 }) {
-  const root = useRef<HTMLDivElement>(null)
   const [theme, setTheme] = useState<Theme>(defaultTheme === "dark" ? "dark" : "light")
   const [locale, setLocale] = useState<Locale>("es")
 
   useEffect(() => {
-    const applied = root.current?.getAttribute("data-theme")
-    if (applied === "light" || applied === "dark") setTheme(applied)
+    const stored = localStorage.getItem(`vtheme-${id}`)
+    if (stored === "light" || stored === "dark") setTheme(stored)
+    else if (defaultTheme === "system")
+      setTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
     if (localStorage.getItem(LOCALE_KEY) === "en") setLocale("en")
-  }, [])
+  }, [id, defaultTheme])
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -98,7 +91,6 @@ export function VariantShell({
   return (
     <Ctx.Provider value={{ id, locale, theme, t, toggleLocale, toggleTheme }}>
       <div
-        ref={root}
         className={`vx ${id} ${className}`}
         data-theme={theme}
         lang={locale}
@@ -152,11 +144,10 @@ export const defaultNav: NavItem[] = [
   { href: "#proyectos", label: ui.featured },
   { href: "#comunidad", label: ui.navCommunity },
   { href: "#premios", label: ui.navAwards },
-  { href: "#anterior", label: ui.navEarlier },
   { href: "#contacto", label: ui.contact },
 ]
 
-/** Header with brand, anchors, language and theme. Collapses to a disclosure under 768px. */
+/** Header with brand, anchors, language and theme. Collapses to a disclosure under 900px. */
 export function VHeader({
   brand,
   items = defaultNav,
@@ -208,7 +199,7 @@ export function VHeader({
             </li>
           ))}
           <li>
-            <Link href="/variants" className="vx-nav-all">
+            <Link href="/variants" prefetch={false} className="vx-nav-all">
               {t(ui.allVariants)}
             </Link>
           </li>

@@ -19,49 +19,34 @@ function Body() {
     <>
       <VHeader brand={<span>A. Repetto</span>} />
       <main id="contenido">
-        <section className="v4-hero">
-          <h1>{t(profile.headline)}</h1>
-          <div className="v4-hero-row">
-            <p className="v4-cell v4-mono">
-              {t(profile.role)}
-              <br />
-              {profile.location}
-            </p>
-            <p className="v4-cell v4-intro">{t(profile.intro)}</p>
-            <div className="v4-cell v4-photo">
-              <Shot shot={profile.portrait} sizes="(max-width: 899px) 50vw, 300px" />
+        <section className="v4-poster">
+          <div className="v4-mono v4-byline">
+            <span>{profile.name}</span>
+            <span>{t(profile.role)}</span>
+            <span>{profile.location}</span>
+          </div>
+          <div className="v4-story">
+            <div>
+              <p className="v4-mono">Platanus Hack / 2026</p>
+              <h1>
+                <span>~36 h</span>ConSentinel
+              </h1>
+              <p className="v4-intro">
+                {t({
+                  es: "Construí el motor de riesgo y el servidor MCP que deciden cuándo un agente de IA puede mover dinero.",
+                  en: "I built the risk engine and MCP server that determine when an AI agent can move money.",
+                })}
+              </p>
+              <strong>{t(featured[3].facts[0].value)}</strong>
             </div>
+            <Shot shot={featured[3].shots[0]} sizes="(max-width: 799px) 100vw, 52vw" priority />
+          </div>
+          <div className="v4-choices v4-mono">
+            <a href="#consentinel">{t(ui.readCase)} ↓</a>
+            <a href={featured[3].repo}>{t(ui.code)} ↗</a>
+            <a href={`mailto:${profile.email}`}>{t(ui.conversation)} ↗</a>
           </div>
         </section>
-
-        <section className="v4-block" aria-labelledby="v4-axes">
-          <h2 id="v4-axes" className="v4-label">
-            {t(ui.axes)}
-          </h2>
-          <ol className="v4-three">
-            {axes.map((axis) => (
-              <li key={axis.id} className="v4-cell">
-                <span className="v4-mono">{axis.index}</span>
-                <h3>{t(axis.title)}</h3>
-                <p>{t(axis.body)}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="v4-block" aria-labelledby="v4-creds">
-          <h2 id="v4-creds" className="v4-label">
-            {t(ui.credentials)}
-          </h2>
-          <ul className="v4-creds">
-            {credentials.map((item) => (
-              <li key={item.es} className="v4-cell">
-                {t(item)}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section id="proyectos" aria-labelledby="v4-projects">
           <h2 id="v4-projects" className="v4-giant">
             {t(ui.featured)}
@@ -165,6 +150,34 @@ function Body() {
                 <span className="v4-rowlinks">
                   {item.repo && <Ext href={item.repo}>{t(ui.repo)}</Ext>}
                 </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="v4-block" aria-labelledby="v4-axes">
+          <h2 id="v4-axes" className="v4-label">
+            {t(ui.axes)}
+          </h2>
+          <ol className="v4-three">
+            {axes.map((axis) => (
+              <li key={axis.id} className="v4-cell">
+                <span className="v4-mono">{axis.index}</span>
+                <h3>{t(axis.title)}</h3>
+                <p>{t(axis.body)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="v4-block" aria-labelledby="v4-creds">
+          <h2 id="v4-creds" className="v4-label">
+            {t(ui.credentials)}
+          </h2>
+          <ul className="v4-creds">
+            {credentials.map((item) => (
+              <li key={item.es} className="v4-cell">
+                {t(item)}
               </li>
             ))}
           </ul>

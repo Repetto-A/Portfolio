@@ -1,15 +1,21 @@
 # Rediseño: seis variantes
 
-Seis variantes del portfolio para comparar lado a lado en `/variants`. Las seis consumen la misma capa de contenido (`content/curated.ts`): cambian estética, layout, tipografía y movimiento, no los hechos.
+En `/variants` se puede filtrar por audiencia, ancho de captura y tema. La primera pantalla cambia según la pregunta de quien evalúa. Las seis rutas mantienen los mismos casos, en el mismo orden y con los mismos hechos, en español e inglés.
 
 | Ruta  | Nombre              | Tema por defecto | Tipografías                         |
 | ----- | ------------------- | ---------------- | ----------------------------------- |
-| `/v1` | Cuaderno editorial  | Claro            | Newsreader + JetBrains Mono         |
-| `/v2` | Swiss grid          | Oscuro           | Inter + JetBrains Mono              |
-| `/v3` | Soft                | Claro            | Plus Jakarta Sans                   |
-| `/v4` | Blanco y negro duro | Sistema          | Archivo + JetBrains Mono            |
+| `/v1` | La fábrica          | Claro            | Newsreader + JetBrains Mono         |
+| `/v2` | Bajo el capó        | Oscuro           | Inter + JetBrains Mono              |
+| `/v3` | Fundador y docente  | Claro            | Plus Jakarta Sans                   |
+| `/v4` | Contra reloj        | Sistema          | Archivo + JetBrains Mono            |
 | `/v5` | Índice de pruebas   | Oscuro           | Space Grotesk + JetBrains Mono      |
-| `/v6` | Capítulos           | Claro            | Instrument Serif + Instrument Sans  |
+| `/v6` | Dónde poner el límite | Claro          | Instrument Serif + Inter            |
+
+## Recomendación
+
+Seguiría con **v1 + v5**. Abriría con la fábrica y una captura del cotizador. Ahí se entiende qué problema encontró Alejandro, qué construyó y qué usa hoy el cliente. Debajo pondría el índice de v5 con el selector Negocio / Ingeniería. Así, quien busca contratarlo puede contrastar ese primer caso con otros cinco sin leer seis historias completas.
+
+No abriría con el índice solo: obliga a elegir un proyecto antes de saber por qué importa. Tampoco con un premio: ganar una hackathon no demuestra por sí solo que puedas resolver una operación diaria. Para una postulación específica de IA, en cambio, mandaría **v2** directamente. Permite discutir la diferencia entre encontrar una coincidencia e identificar a una persona, con el código a mano.
 
 ## Arquitectura
 
@@ -28,7 +34,9 @@ Decisiones de contenido:
 
 ## Referencias de Refero y decisiones por variante
 
-### v1 Cuaderno editorial
+### v1 La fábrica
+
+Gerencia. Agromaq necesitaba cotizar sin juntar datos a mano. La captura muestra el resultado y el enlace invita a hablar de un proceso similar. El papel claro le da continuidad al formulario de cotización.
 
 - Referencias: Steep (display serif grande sobre fondo cálido), Anthropic (papel marfil, tinta casi negra, un acento arcilla), Notion (columnas de lectura angostas).
 - Paleta: papel `#f6f1e7`, tinta `#1b1a17`, regla `#d9cfbd`, acento `#8c3a1c`. El oscuro invierte a tinta cálida, no a negro puro.
@@ -36,15 +44,19 @@ Decisiones de contenido:
 - Layout: columna de lectura angosta, notas al margen con los datos de cada proyecto, índice editorial numerado.
 - Skills: taste (minimalist), interface-design, web-design-guidelines.
 
-### v2 Swiss grid
+### v2 Bajo el capó
+
+Selección técnica. El recorrido interactivo de Somos Huella separa registro, búsqueda y verificación. El fondo oscuro hace legible el trazo fino del diagrama, una ilustración conceptual, no una medición en vivo.
 
 - Referencias: UI Blueprint de shadcn (grilla y hairlines), OpenAI (sans neutra, jerarquía por tamaño), Cursor (un acento naranja usado con cuentagotas).
-- Paleta: fondo `#0b0b0c`, texto casi blanco, hairlines grises, acento `#ff5a2b` solo en numeración.
+- Paleta: fondo `#0b0b0c`, texto casi blanco, líneas grises y naranja para el paso activo y el acceso al código.
 - Tipografía: Inter con numerales tabulares.
 - Layout: 12 columnas en desktop, 4 en mobile. Todo se alinea a la misma grilla, sin cards.
 - Skills: taste (minimalist), interface-design.
 
-### v3 Soft
+### v3 Fundador y docente
+
+Ambas audiencias. NEXA muestra iniciativa propia. BOTR, UCEL y CRIA muestran dónde Alejandro comunica y enseña. El fondo claro acompaña al retrato y a la foto del equipo sin simular testimonios.
 
 - Referencias: Notion (aire y calidez), Steep (superficies crema), Figma (estructura de bloques grandes, sin su color).
 - Paleta: papel suave, superficies un tono más oscuras, acento verde.
@@ -53,27 +65,33 @@ Decisiones de contenido:
 - Movimiento: aparición suave con IntersectionObserver, desactivada con `prefers-reduced-motion`.
 - Skills: taste (soft), emil-design-eng.
 
-### v4 Blanco y negro duro
+### v4 Contra reloj
+
+Selección técnica. El tiempo disponible, el aporte concreto en ConSentinel y el fallo del jurado están juntos. El diseño funciona como un afiche en positivo o negativo, por eso respeta el tema del sistema.
 
 - Referencias: OpenAI (blanco y negro sin decoración), UI Blueprint (bordes de 1 px), Raycast (densidad de datos).
 - Paleta: `#ffffff` y `#000000`, nada más. Las fotos van en escala de grises y pasan a color al hover.
-- Tipografía: Archivo condensada en mayúsculas para títulos, mono para etiquetas.
+- Tipografía: Archivo en mayúsculas para títulos, mono para etiquetas.
 - Layout: tipografía enorme, celdas con borde de 1 px, sin sombras ni radios.
 - Skills: nothing-design, taste (brutalist).
 
 ### v5 Índice de pruebas
 
+Ambas audiencias. Negocio muestra qué se resolvió y lleva al producto. Ingeniería muestra el stack y enlaza al código si está disponible. El fondo oscuro separa el índice de las capturas claras. En móvil, los detalles se abren sin depender del hover.
+
 - Referencias: Raycast (oscuro tipo instrumento), Cursor (metadatos mono), Ramp (tablas densas y legibles).
 - Paleta: fondo `#0c0d0c`, acento ámbar `#ffb224` en numeración y estados.
 - Tipografía: Space Grotesk para nombres, JetBrains Mono para metadatos.
-- Layout: todo el sitio es un índice numerado de 01 a 25. Cada proyecto se expande en su lugar. En desktop con mouse, un panel fijo muestra la captura y los datos del proyecto en foco.
+- Layout: índice numerado con casos desplegables. En escritorio, el panel lateral responde al mouse y al foco del teclado.
 - Skills: nothing-design, interface-design.
 
-### v6 Capítulos
+### v6 Dónde poner el límite
+
+Gerencia. La pregunta sobre delegar pagos a un agente abre una discusión sobre permisos y validación humana. El primer capítulo parte del marfil de la portada y los cambios de fondo marcan el avance del relato.
 
 - Referencias: Anthropic (serif display sobre marfil), Auros (estructura narrativa por secciones), Cursor (tonos cálidos).
 - Paleta: marfil, tinta y un acento terracota. Cada capítulo cambia el tono de fondo: claro, oscuro, arena.
-- Tipografía: Instrument Serif para títulos, Instrument Sans para texto.
+- Tipografía: Instrument Serif para títulos, Inter para texto.
 - Layout: tres capítulos (Tecnología, Deporte y rigor, País y comunidad). Proyectos en el primero, hackathons en el segundo, comunidad y credenciales en el tercero.
 - Movimiento: GSAP con ScrollTrigger. Barra de progreso, numeral romano con parallax y aparición escalonada. Todo dentro de `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`.
 - Skills: gsap-core, gsap-react, gsap-scrolltrigger, gsap-performance, emil-design-eng.
@@ -86,34 +104,25 @@ Scripts en `scripts/`, todos contra `pnpm build && pnpm start`:
 
 | Script                   | Qué verifica                                                                  |
 | ------------------------ | ----------------------------------------------------------------------------- |
-| `variant-shots.mjs`      | 36 capturas (6 variantes, 390/768/1440, claro y oscuro), sin overflow, un h1  |
+| `variant-shots.mjs`      | 36 capturas (390/768/1440, claro y oscuro). Comprueba ancho y h1 también a 1024 px |
 | `variant-axe.mjs`        | axe WCAG 2.1 A/AA en las 7 rutas, claro y oscuro, 390 y 1440                  |
-| `variant-facts.mjs`      | cada hecho de `content/curated.ts` aparece en las seis variantes              |
+| `variant-facts.mjs`      | 120 textos comunes en español en el DOM de cada variante, más seis resúmenes en v5 |
 | `variant-lighthouse.sh`  | Lighthouse mobile y desktop por variante                                      |
 
 Resultados locales:
 
 | Variante | Perf mobile | Perf desktop | Accesibilidad | Best practices | axe |
 | -------- | ----------- | ------------ | ------------- | -------------- | --- |
-| v1       | 92          | 100          | 100           | 96             | 0   |
+| v1       | 95          | 100          | 100           | 96             | 0   |
 | v2       | 97          | 100          | 100           | 96             | 0   |
-| v3       | 95          | 100          | 100           | 96             | 0   |
-| v4       | 93          | 100          | 100           | 96             | 0   |
+| v3       | 97          | 100          | 100           | 96             | 0   |
+| v4       | 95          | 100          | 100           | 96             | 0   |
 | v5       | 96          | 100          | 100           | 96             | 0   |
-| v6       | 93          | 100          | 100           | 96             | 0   |
+| v6       | 96          | 100          | 100           | 96             | 0   |
 
-Notas honestas sobre esos números:
+Notas de la medición:
 
-- v1, v4 y v6 quedan en 92 y 93 en performance mobile, debajo del objetivo de 95. El layout raíz precarga Inter y JetBrains Mono (unos 89 KB) para todo el sitio, y cada una de esas variantes suma su propia tipografía display. Llegar a 95 pide sacar las variantes del layout raíz con un route group, que es un cambio sobre el sitio actual y por eso no se hizo acá.
+- Lighthouse 12.6.1 sobre el build de producción local. No son datos de usuarios reales. Se redujeron los pesos de tipografías en v1 y v4. En v6 se reutiliza Inter y se difiere GSAP hasta el primer desplazamiento. El layout raíz no cambió.
+- La tabla refleja el servidor con imágenes ya optimizadas por Next. Con la caché del servidor vacía, v6 dio 93 en móvil. La foto del escenario fue el elemento de mayor tamaño visible (LCP). El objetivo de 95 no queda garantizado en frío.
 - Best practices da 96 solo en local: los scripts de Vercel Analytics devuelven 404 fuera de Vercel.
 - SEO da 69 por el `noindex` pedido para estas rutas. Es el único audit de SEO que falla.
-
-## Recomendación
-
-Seguiría con **v5 Índice de pruebas** como base y le sumaría el retrato y la foto de escenario de v3.
-
-- Es la que mejor sostiene la idea "acá están las pruebas": todo es escaneable y numerado, y la persona que evalúa llega a un caso de estudio en un clic.
-- Es la más distinta de una landing genérica sin depender de animación.
-- Su punto débil es la calidez: casi no muestra a Alejandro. Las fotos reales de v3 lo resuelven.
-
-Segunda opción: **v1 Cuaderno editorial**, si la prioridad es que se lea como una persona que escribe y enseña. v6 es la más memorable, pero es la más larga y la que más depende del scroll.
